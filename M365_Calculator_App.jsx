@@ -1,9 +1,10 @@
-import React, { useState, useMemo, useEffect, createContext, useContext, memo, useCallback } from "react";
+import React, { useState, useMemo, useEffect, createContext, useContext, memo, useCallback, useRef } from "react";
 import {
   Shield, Layers, Server, Phone, Lock, Monitor, Cpu, Database,
   User, LayoutGrid, BarChart3, Search, ChevronLeft, Check, AlertCircle,
   TrendingUp, Zap, Sun, Moon, Minus, Plus,
-  Brain, FileText, AlertTriangle, CheckCircle2, XCircle, Heart
+  Brain, FileText, AlertTriangle, CheckCircle2, XCircle, Heart,
+  Printer, RotateCcw, Download, Copy, CheckCheck, Sparkles, Globe
 } from "lucide-react";
 
 /* ══════════ THEME ══════════ */
@@ -37,9 +38,10 @@ const THEMES = {
 };
 
 const ThemeCtx = createContext(undefined);
-const useTheme = () => useContext(ThemeCtx);
+const useTheme = () => { const ctx = useContext(ThemeCtx); if (!ctx) throw new Error("useTheme must be used within ThemeProvider"); return ctx; };
 const ThemeProvider = ({ children }) => {
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(() => { try { const s = localStorage.getItem("m365_theme"); return s !== null ? s === "dark" : true; } catch { return true; } });
+  useEffect(() => { try { localStorage.setItem("m365_theme", isDark ? "dark" : "light"); } catch {} }, [isDark]);
   const theme = isDark ? THEMES.dark : THEMES.light;
   return <ThemeCtx.Provider value={{ theme, isDark, toggle: () => setIsDark(p => !p) }}>{children}</ThemeCtx.Provider>;
 };
@@ -54,11 +56,16 @@ const PLAN_COLORS = { BP: "#3b82f6", E3: "#f59e0b", E5: "#10b981" };
 
 const PRODUCTS = [
   { id: "bp", name: "Microsoft 365 Business Premium", cat: CAT.BASIS, prices: { BP: 20.60 }, charityPrices: { BP: 5.30 }, notes: "Max 300 users", maxBP: 300 },
+  { id: "bs", name: "Microsoft 365 Business Standard", cat: CAT.BASIS, prices: { BP: 11.70 }, charityPrices: { BP: 3.00 }, notes: "Max 300 users — zonder security", maxBP: 300 },
+  { id: "bb", name: "Microsoft 365 Business Basic", cat: CAT.BASIS, prices: { BP: 5.60 }, charityPrices: { BP: 0.00 }, notes: "Max 300 users — web apps only", maxBP: 300 },
   { id: "e3", name: "Microsoft 365 E3", cat: CAT.BASIS, prices: { E3: 36.50 }, charityPrices: { E3: 9.40 }, notes: "Juli 2026: €39,50 (+8,1%)" },
-  { id: "e5", name: "Microsoft 365 E5", cat: CAT.BASIS, prices: { E5: 56.20 }, charityPrices: { E5: 22.80 }, notes: "Juli 2026: €60,00 (+2,6%)" },
-  { id: "f3", name: "Microsoft 365 F3 (Frontline)", cat: CAT.BASIS, prices: { BP: 9.40, E3: 9.40, E5: 9.40 }, charityPrices: { BP: 2.10, E3: 2.10, E5: 2.10 }, notes: "Light users (web/mobiel)" },
+  { id: "e5", name: "Microsoft 365 E5", cat: CAT.BASIS, prices: { E5: 56.20 }, charityPrices: { E5: 22.80 }, notes: "Juli 2026: €60,00 (+2,6%) — hoogste Enterprise tier" },
+  { id: "f1", name: "Microsoft 365 F1 (Frontline)", cat: CAT.BASIS, prices: { BP: 2.10, E3: 2.10, E5: 2.10 }, charityPrices: { BP: 0.00, E3: 0.00, E5: 0.00 }, notes: "Zeer light users — web only, geen desktop apps" },
+  { id: "f3", name: "Microsoft 365 F3 (Frontline)", cat: CAT.BASIS, prices: { BP: 9.40, E3: 9.40, E5: 9.40 }, charityPrices: { BP: 2.10, E3: 2.10, E5: 2.10 }, notes: "Light users (web/mobiel + limited desktop)" },
   { id: "cop_b", name: "Copilot for M365 (Business)", cat: CAT.PROD, prices: { BP: 21.00 }, charityPrices: { BP: 19.70 }, notes: "Alleen BP, max 300 users" },
   { id: "cop_e", name: "Copilot for M365 (Enterprise)", cat: CAT.PROD, prices: { E3: 28.10, E5: 28.10 }, charityPrices: { E3: 25.50, E5: 25.50 }, notes: "Vereist E3 of E5 basislicentie" },
+  { id: "cop_studio", name: "Copilot Studio (per pack)", cat: CAT.PROD, prices: { BP: 28.00, E3: 28.00, E5: 28.00 }, charityPrices: { BP: 28.00, E3: 28.00, E5: 28.00 }, notes: "Per 25K berichten/mnd — geen nonprofit korting", isPerTenant: true },
+  { id: "sec_cop", name: "Security Copilot (SCU)", cat: CAT.SEC, prices: { BP: 4.00, E3: 4.00, E5: 4.00 }, charityPrices: { BP: 4.00, E3: 4.00, E5: 4.00 }, notes: "Per SCU/uur (~€2.920/SCU/mnd) — geen nonprofit korting", isPerTenant: true },
   { id: "pbi", name: "Power BI Pro", cat: CAT.PROD, prices: { BP: 9.40, E3: 9.40 }, charityPrices: { BP: 3.00, E3: 3.00 }, included: { E5: true }, notes: "Inbegrepen in E5" },
   { id: "visio", name: "Visio Plan 2", cat: CAT.PROD, prices: { BP: 14.00, E3: 14.00, E5: 14.00 }, charityPrices: { BP: 4.90, E3: 4.90, E5: 4.90 } },
   { id: "proj", name: "Project Plan 3", cat: CAT.PROD, prices: { BP: 28.00, E3: 28.00, E5: 28.00 }, charityPrices: { BP: 9.80, E3: 9.80, E5: 9.80 } },
@@ -85,6 +92,14 @@ const PRODUCTS = [
 const SURCHARGES = { "A/A": 1.0, "A/M": 1.05, "M/M": 1.2 };
 const fmt = (n) => (typeof n === "number" && !isNaN(n) ? n : 0).toLocaleString("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+/* ══════════ LOCAL STORAGE ══════════ */
+const STORAGE_KEY = "m365_calc_state";
+const saveState = (state) => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
+const loadState = () => { try { const s = localStorage.getItem(STORAGE_KEY); return s ? JSON.parse(s) : null; } catch { return null; } };
+
+/* ══════════ COPY TO CLIPBOARD ══════════ */
+const copyToClipboard = async (text) => { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } };
+
 /* ══════════ GLASS ══════════ */
 const Glass = ({ children, className = "", style = {} }) => {
   const { theme } = useTheme();
@@ -102,7 +117,7 @@ const Stepper = ({ value, onChange, max = 9999 }) => {
   const { theme, isDark } = useTheme();
   return (
     <div className="flex items-center p-1" style={{ borderRadius: 28, background: isDark ? "rgba(0,0,0,0.2)" : theme.inputBg, border: `1px solid ${theme.inputBorder}` }}>
-      <button onClick={() => onChange(Math.max(0, value - 1))} disabled={value <= 0}
+      <button onClick={() => onChange(Math.max(0, value - 1))} disabled={value <= 0} aria-label="Verlaag aantal"
         className="w-9 h-9 flex items-center justify-center transition-all"
         style={{ borderRadius: 18, background: value > 0 ? (isDark ? "rgba(255,255,255,0.05)" : theme.inputBg) : "transparent", color: value > 0 ? (isDark ? "#fff" : theme.textMuted) : theme.textFaint, cursor: value > 0 ? "pointer" : "not-allowed" }}>
         <Minus size={13} strokeWidth={2.5} />
@@ -111,7 +126,7 @@ const Stepper = ({ value, onChange, max = 9999 }) => {
         onChange={e => { const n = parseInt(e.target.value); if (e.target.value === "") onChange(0); else if (!isNaN(n) && n >= 0 && n <= max) onChange(n); }}
         className="w-12 bg-transparent text-center font-semibold text-sm focus:outline-none"
         style={{ color: theme.text, fontVariantNumeric: "tabular-nums", MozAppearance: "textfield", WebkitAppearance: "none" }} />
-      <button onClick={() => onChange(Math.min(max, value + 1))}
+      <button onClick={() => onChange(Math.min(max, value + 1))} aria-label="Verhoog aantal"
         className="w-9 h-9 flex items-center justify-center transition-all active:scale-90"
         style={{ borderRadius: 18, background: isDark ? "rgba(59,130,246,0.2)" : "linear-gradient(135deg, #3b82f6, #06b6d4)", color: isDark ? "#93c5fd" : "white", border: isDark ? "1px solid rgba(59,130,246,0.3)" : "none" }}>
         <Plus size={13} strokeWidth={2.5} />
@@ -217,28 +232,43 @@ const ProductRow = memo(({ product, planKey, qty, setQty, surcharge, isCharity }
 function runAllValidations(allQuantities) {
   const errors = [];
   const q = (plan, id) => (allQuantities[plan] || {})[id] || 0;
-  // Business Premium max 300 users
-  if (q("BP","bp") > 300) errors.push({ id: "bp_300", msg: `Business Premium is beperkt tot maximaal 300 gebruikers. Je hebt er ${q("BP","bp")} geselecteerd — verlaag het aantal of kies Enterprise E3/E5.`, severity: "error" });
+
+  // Business plan: max 300 users per product EN totaal
+  for (const pid of ["bp", "bs", "bb"]) {
+    const pName = pid === "bp" ? "Business Premium" : pid === "bs" ? "Business Standard" : "Business Basic";
+    if (q("BP", pid) > 300) errors.push({ id: `${pid}_300`, msg: `${pName} is beperkt tot maximaal 300 gebruikers. Je hebt er ${q("BP", pid)} geselecteerd.`, severity: "error" });
+  }
+  const totalBPUsers = q("BP","bp") + q("BP","bs") + q("BP","bb") + q("BP","f1") + q("BP","f3");
+  if (totalBPUsers > 300) errors.push({ id: "bp_total_300", msg: `Business-plannen zijn beperkt tot 300 gebruikers totaal per tenant. Je hebt er ${totalBPUsers} geselecteerd — kies Enterprise E3/E5 voor meer.`, severity: "error" });
 
   // Copilot conflicten
+  const bpBaseUsers = q("BP","bp") + q("BP","bs");
   if (q("BP","cop_b") > 0 && (q("E3","cop_e") > 0 || q("E5","cop_e") > 0)) errors.push({ id: "cop_cross", msg: "Je hebt zowel Copilot Business (BP) als Copilot Enterprise (E3/E5) geselecteerd. Kies één van beide — ze kunnen niet gecombineerd worden.", severity: "error" });
-  if (q("BP","cop_b") > 0 && q("BP","cop_b") > q("BP","bp")) errors.push({ id: "bp_cop_gt", msg: `BP: Je hebt ${q("BP","cop_b")} Copilot-licenties maar slechts ${q("BP","bp")} basislicenties. Elke Copilot-gebruiker heeft een BP-basislicentie nodig.`, severity: "error" });
-  if (q("E3","cop_e") > 0 && q("E3","cop_e") > q("E3","e3")) errors.push({ id: "e3_cop_gt", msg: `E3: Je hebt ${q("E3","cop_e")} Copilot-licenties maar slechts ${q("E3","e3")} basislicenties. Elke Copilot-gebruiker heeft een E3-basislicentie nodig.`, severity: "error" });
-  if (q("E5","cop_e") > 0 && q("E5","cop_e") > q("E5","e5")) errors.push({ id: "e5_cop_gt", msg: `E5: Je hebt ${q("E5","cop_e")} Copilot-licenties maar slechts ${q("E5","e5")} basislicenties. Elke Copilot-gebruiker heeft een E5-basislicentie nodig.`, severity: "error" });
+  if (q("BP","cop_b") > 0 && bpBaseUsers === 0) errors.push({ id: "bp_cop_no", msg: "BP: Copilot Business is geselecteerd, maar er is geen BP-basislicentie (Premium of Standard). Voeg eerst een basislicentie toe.", severity: "error" });
+  if (q("BP","cop_b") > 0 && q("BP","cop_b") > bpBaseUsers && bpBaseUsers > 0) errors.push({ id: "bp_cop_gt", msg: `BP: Je hebt ${q("BP","cop_b")} Copilot-licenties maar slechts ${bpBaseUsers} basislicenties (Premium + Standard). Elke Copilot-gebruiker heeft een basislicentie nodig.`, severity: "error" });
   if (q("E3","cop_e") > 0 && q("E3","e3") === 0) errors.push({ id: "e3_cop_no", msg: "E3: Copilot Enterprise is geselecteerd, maar er is geen E3-basislicentie. Voeg eerst Microsoft 365 E3 toe.", severity: "error" });
+  if (q("E3","cop_e") > 0 && q("E3","cop_e") > q("E3","e3") && q("E3","e3") > 0) errors.push({ id: "e3_cop_gt", msg: `E3: Je hebt ${q("E3","cop_e")} Copilot-licenties maar slechts ${q("E3","e3")} E3-basislicenties.`, severity: "error" });
   if (q("E5","cop_e") > 0 && q("E5","e5") === 0) errors.push({ id: "e5_cop_no", msg: "E5: Copilot Enterprise is geselecteerd, maar er is geen E5-basislicentie. Voeg eerst Microsoft 365 E5 toe.", severity: "error" });
+  if (q("E5","cop_e") > 0 && q("E5","cop_e") > q("E5","e5") && q("E5","e5") > 0) errors.push({ id: "e5_cop_gt", msg: `E5: Je hebt ${q("E5","cop_e")} Copilot-licenties maar slechts ${q("E5","e5")} E5-basislicenties.`, severity: "error" });
 
   for (const plan of ["BP", "E3", "E5"]) {
     const isE5 = plan === "E5";
     const planLabel = plan === "BP" ? "Business Premium" : plan === "E3" ? "Enterprise E3" : "Enterprise E5";
+    const baseId = plan === "BP" ? "bp" : plan === "E3" ? "e3" : "e5";
+    const baseCount = plan === "BP" ? (q(plan,"bp") + q(plan,"bs") + q(plan,"bb") + q(plan,"f1") + q(plan,"f3")) : (q(plan, baseId) + q(plan,"f1") + q(plan,"f3"));
+
+    // Basislicentie check voor add-ons
+    const addons = ["pbi","visio","proj","tp","cd","ci","ac","def_s","entra_p2","def_ep","def_o365","def_id","def_ca","purv_s","comb","entra_s","intune_s","cop_studio","sec_cop"];
+    const hasAnyAddon = addons.some(a => q(plan, a) > 0);
+    if (hasAnyAddon && baseCount === 0) errors.push({ id: `${plan}_nobase`, msg: `${planLabel}: Er zijn add-ons geselecteerd maar geen basislicentie. Voeg eerst een basislicentie toe.`, severity: "error" });
 
     // Telefonie validaties
     if (isE5 && (q(plan,"cd") > 0 || q(plan,"ci") > 0) && q(plan,"e5") === 0) errors.push({ id: `${plan}_call_nobase`, msg: `${planLabel}: Calling Plan vereist een E5-basislicentie (Teams Phone is inbegrepen in E5). Voeg eerst Microsoft 365 E5 toe.`, severity: "error" });
     if ((q(plan,"cd") > 0 || q(plan,"ci") > 0) && q(plan,"tp") === 0 && !isE5) errors.push({ id: `${plan}_notp`, msg: `${planLabel}: Een Calling Plan vereist Teams Phone Standard. Voeg Teams Phone toe om te kunnen bellen.`, severity: "error" });
     if (q(plan,"cd") > 0 && q(plan,"ci") > 0) errors.push({ id: `${plan}_callx`, msg: `${planLabel}: Domestic en International Calling Plan zijn tegelijk geselecteerd. Kies één van beide — International omvat ook binnenlandse gesprekken.`, severity: "error" });
-    if (!isE5 && q(plan,"tp") > 0 && q(plan,"cd") > q(plan,"tp")) errors.push({ id: `${plan}_cdgt`, msg: `${planLabel}: Er zijn ${q(plan,"cd")} Calling Plan-licenties maar slechts ${q(plan,"tp")} Teams Phone-licenties. Niet elke beller heeft telefonie.`, severity: "warning" });
-    if (isE5 && q(plan,"cd") > 0 && q(plan,"cd") > q(plan,"e5")) errors.push({ id: `${plan}_cdgt`, msg: `${planLabel}: Er zijn ${q(plan,"cd")} Calling Plan Domestic-licenties maar slechts ${q(plan,"e5")} E5-licenties. Calling Plan kan niet meer zijn dan het aantal E5-gebruikers.`, severity: "warning" });
-    if (isE5 && q(plan,"ci") > 0 && q(plan,"ci") > q(plan,"e5")) errors.push({ id: `${plan}_cigt`, msg: `${planLabel}: Er zijn ${q(plan,"ci")} Calling Plan International-licenties maar slechts ${q(plan,"e5")} E5-licenties. Calling Plan kan niet meer zijn dan het aantal E5-gebruikers.`, severity: "warning" });
+    if (!isE5 && q(plan,"tp") > 0 && q(plan,"cd") > q(plan,"tp")) errors.push({ id: `${plan}_cdgt`, msg: `${planLabel}: Er zijn ${q(plan,"cd")} Calling Plan-licenties maar slechts ${q(plan,"tp")} Teams Phone-licenties.`, severity: "warning" });
+    if (isE5 && q(plan,"cd") > 0 && q(plan,"cd") > q(plan,"e5")) errors.push({ id: `${plan}_cdgt`, msg: `${planLabel}: Er zijn ${q(plan,"cd")} Calling Plan Domestic-licenties maar slechts ${q(plan,"e5")} E5-licenties.`, severity: "warning" });
+    if (isE5 && q(plan,"ci") > 0 && q(plan,"ci") > q(plan,"e5")) errors.push({ id: `${plan}_cigt`, msg: `${planLabel}: Er zijn ${q(plan,"ci")} Calling Plan International-licenties maar slechts ${q(plan,"e5")} E5-licenties.`, severity: "warning" });
 
     // Security & Compliance validaties
     if (q(plan,"def_s") > 0 && (q(plan,"entra_p2") > 0 || q(plan,"def_ep") > 0 || q(plan,"def_o365") > 0 || q(plan,"def_id") > 0 || q(plan,"def_ca") > 0)) errors.push({ id: `${plan}_defx`, msg: `${planLabel}: Defender Suite is geselecteerd samen met losse Defender-componenten. De Suite bevat al alle componenten — verwijder de losse onderdelen om dubbele kosten te voorkomen.`, severity: "error" });
@@ -255,20 +285,52 @@ const TAB_ICONS_MAP = { CLIENT: User, BP: Layers, E3: Server, E5: Shield, ALL: L
 
 function AppContent() {
   const { theme, isDark, toggle } = useTheme();
+  const saved = useRef(loadState());
   const [tab, setTab] = useState("CLIENT");
   const [mounted, setMounted] = useState(false);
   const [animating, setAnimating] = useState(false);
   const [search, setSearch] = useState("");
-  const [contractType, setContractType] = useState("A/A");
-  const [isCharity, setIsCharity] = useState(false);
-  const [margin, setMargin] = useState(0);
-  const [customer, setCustomer] = useState({ companyName: "", contactPerson: "", email: "" });
+  const [mobileSearch, setMobileSearch] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [contractType, setContractType] = useState(saved.current?.contractType ?? "A/A");
+  const [isCharity, setIsCharity] = useState(saved.current?.isCharity ?? false);
+  const [margin, setMargin] = useState(saved.current?.margin ?? 0);
+  const [customer, setCustomer] = useState(saved.current?.customer ?? { companyName: "", contactPerson: "", email: "", telefoonnummer: "" });
   const [errors, setErrors] = useState({});
-  const [quantities, setQuantities] = useState({ BP: {}, E3: {}, E5: {} });
-  const [beheer, setBeheer] = useState({ BP: 0, E3: 0, E5: 0 });
-  const [onboarding, setOnboarding] = useState({ BP: 0, E3: 0, E5: 0 });
+  const [quantities, setQuantities] = useState(saved.current?.quantities ?? { BP: {}, E3: {}, E5: {} });
+  const [beheer, setBeheer] = useState(saved.current?.beheer ?? { BP: 0, E3: 0, E5: 0 });
+  const [onboarding, setOnboarding] = useState(saved.current?.onboarding ?? { BP: 0, E3: 0, E5: 0 });
 
   useEffect(() => { setMounted(true); }, []);
+
+  // Auto-save to localStorage
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      saveState({ contractType, isCharity, margin, customer, quantities, beheer, onboarding });
+    }, 500);
+    return () => clearTimeout(timeout);
+  }, [contractType, isCharity, margin, customer, quantities, beheer, onboarding]);
+
+  const resetPlan = useCallback((plan) => {
+    setQuantities(prev => ({ ...prev, [plan]: {} }));
+    setBeheer(prev => ({ ...prev, [plan]: 0 }));
+    setOnboarding(prev => ({ ...prev, [plan]: 0 }));
+  }, []);
+
+  const resetAll = useCallback(() => {
+    if (!window.confirm("Weet je zeker dat je de hele offerte wilt wissen? Dit kan niet ongedaan worden.")) return;
+    setQuantities({ BP: {}, E3: {}, E5: {} });
+    setBeheer({ BP: 0, E3: 0, E5: 0 });
+    setOnboarding({ BP: 0, E3: 0, E5: 0 });
+    setCustomer({ companyName: "", contactPerson: "", email: "", telefoonnummer: "" });
+    setContractType("A/A");
+    setMargin(0);
+    setIsCharity(false);
+    setErrors({});
+    setMobileSearch(false);
+    setSearch("");
+    localStorage.removeItem(STORAGE_KEY);
+  }, []);
   const surcharge = SURCHARGES[contractType];
 
   const setQty = useCallback((plan, productId, val) => {
@@ -285,14 +347,14 @@ function AppContent() {
       setErrors({});
     }
     setAnimating(true);
-    setTimeout(() => { setTab(t); setSearch(""); setTimeout(() => setAnimating(false), 50); }, 150);
+    setTimeout(() => { setTab(t); setSearch(""); setMobileSearch(false); setTimeout(() => setAnimating(false), 50); }, 150);
   };
 
   const getTotalUsers = (plan) => {
     const q = quantities[plan] || {};
-    if (plan === "BP") return (q.bp || 0) + (q.f3 || 0);
-    if (plan === "E3") return (q.e3 || 0) + (q.f3 || 0);
-    if (plan === "E5") return (q.e5 || 0) + (q.f3 || 0);
+    if (plan === "BP") return (q.bp || 0) + (q.bs || 0) + (q.bb || 0) + (q.f1 || 0) + (q.f3 || 0);
+    if (plan === "E3") return (q.e3 || 0) + (q.f1 || 0) + (q.f3 || 0);
+    if (plan === "E5") return (q.e5 || 0) + (q.f1 || 0) + (q.f3 || 0);
     return 0;
   };
 
@@ -310,11 +372,10 @@ function AppContent() {
       if (qty > 0 && basePrice !== undefined) {
         const price = +(basePrice * surcharge).toFixed(2);
         const lt = +(price * qty).toFixed(2);
-        licTotal += lt;
+        licTotal = +(licTotal + lt).toFixed(2);
         items.push({ ...p, qty, price, lt, plan });
       }
     });
-    licTotal = +licTotal.toFixed(2);
     const markup = +(licTotal * (margin / 100)).toFixed(2);
     const users = getTotalUsers(plan);
     const beh = +((beheer[plan] || 0) * users).toFixed(2);
@@ -375,6 +436,14 @@ function AppContent() {
         input::placeholder{color:${theme.textPlaceholder}!important}
         @keyframes fadeSlideIn{from{opacity:0;transform:translateY(20px) scale(0.98)}to{opacity:1;transform:translateY(0) scale(1)}}
         .card-enter{animation:fadeSlideIn 0.6s cubic-bezier(0.16,1,0.3,1) both}
+        @media print{
+          body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+          header,footer,.no-print,button{display:none!important}
+          main{display:block!important}
+          [style*="backdrop-filter"]{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:white!important;border:1px solid #e5e7eb!important}
+          *{color:#000!important;box-shadow:none!important}
+          .card-enter{animation:none!important}
+        }
       `}</style>
 
       <div style={{ position: "fixed", top: "-10%", left: "-10%", width: "50vw", height: "50vw", borderRadius: "50%", pointerEvents: "none", background: `radial-gradient(circle,${theme.orb1} 0%,transparent 70%)`, mixBlendMode: theme.orbBlend, filter: "blur(120px)", opacity: isDark ? 1 : 0.3 }} />
@@ -395,15 +464,20 @@ function AppContent() {
           </div>
           <div className="flex items-center gap-3">
             {isPlanTab && (
-              <div className="hidden sm:flex items-center gap-2" style={{ borderRadius: 28, background: theme.glass, backdropFilter: "blur(20px)", border: `1px solid ${theme.glassBorder}`, padding: "8px 16px" }}>
-                <Search size={15} style={{ color: theme.textSoft }} />
-                <input type="text" placeholder="Zoek..." value={search} onChange={e => setSearch(e.target.value)} className="bg-transparent outline-none text-sm" style={{ color: theme.text, width: 120 }} />
-              </div>
+              <>
+                <div className="hidden sm:flex items-center gap-2" style={{ borderRadius: 28, background: theme.glass, backdropFilter: "blur(20px)", border: `1px solid ${theme.glassBorder}`, padding: "8px 16px" }}>
+                  <Search size={15} style={{ color: theme.textSoft }} />
+                  <input type="text" placeholder="Zoek product..." value={search} onChange={e => setSearch(e.target.value)} className="bg-transparent outline-none text-sm" style={{ color: theme.text, width: 140 }} />
+                </div>
+                <button onClick={() => setMobileSearch(p => !p)} className="sm:hidden w-10 h-10 rounded-full flex items-center justify-center" style={{ background: theme.glass, border: `1px solid ${theme.glassBorder}` }}>
+                  <Search size={16} style={{ color: mobileSearch ? "#3b82f6" : theme.textSoft }} />
+                </button>
+              </>
             )}
-            <button onClick={toggle} className="w-10 h-10 rounded-full flex items-center justify-center transition-all" style={{ background: theme.glass, border: `1px solid ${theme.glassBorder}` }}>
+            <button onClick={toggle} aria-label={isDark ? "Schakel naar licht thema" : "Schakel naar donker thema"} className="w-10 h-10 rounded-full flex items-center justify-center transition-all" style={{ background: theme.glass, border: `1px solid ${theme.glassBorder}` }}>
               {isDark ? <Sun size={16} style={{ color: "#fbbf24" }} /> : <Moon size={16} style={{ color: "#475569" }} />}
             </button>
-            <span className="hidden sm:inline font-medium" style={{ ...S.pill(theme.badgeBg, theme.textSoft, theme.glassBorder), fontSize: 11 }}>v1.0</span>
+            <span className="hidden sm:inline font-medium" style={{ ...S.pill(theme.badgeBg, theme.textSoft, theme.glassBorder), fontSize: 11 }}>v2.0</span>
           </div>
         </div>
       </header>
@@ -448,7 +522,7 @@ function AppContent() {
                 </div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {[["companyName", "Bedrijfsnaam *", "Bijv. Acme B.V."], ["contactPerson", "Contactpersoon *", "Voornaam Achternaam"], ["email", "E-mailadres", "naam@bedrijf.nl"]].map(([f, l, ph]) => (
+                {[["companyName", "Bedrijfsnaam *", "Bijv. Acme B.V."], ["contactPerson", "Contactpersoon *", "Voornaam Achternaam"], ["email", "E-mailadres", "naam@bedrijf.nl"], ["telefoonnummer", "Telefoonnummer", "+31 6 12345678"]].map(([f, l, ph]) => (
                   <div key={f} className="space-y-2">
                     <label className="text-sm font-semibold ml-1" style={{ color: theme.text }}>{l}</label>
                     <input type="text" className="w-full px-4 py-3 rounded-xl outline-none transition-all"
@@ -483,7 +557,9 @@ function AppContent() {
               </div>
               <div className="mt-6 pt-6" style={{ borderTop: `1px solid ${theme.rowBorder}` }}>
                 <div className="flex items-center justify-between rounded-2xl p-4 transition-all cursor-pointer"
+                  role="switch" aria-checked={isCharity} tabIndex={0}
                   onClick={() => setIsCharity(!isCharity)}
+                  onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setIsCharity(!isCharity); } }}
                   style={{
                     background: isCharity
                       ? (isDark ? "linear-gradient(135deg, rgba(236,72,153,0.15), rgba(168,85,247,0.1))" : "linear-gradient(135deg, rgba(236,72,153,0.08), rgba(168,85,247,0.05))")
@@ -528,13 +604,26 @@ function AppContent() {
         {isPlanTab && (
           <>
             <div className="lg:col-span-8 space-y-6">
+              {/* Mobile search bar */}
+              {mobileSearch && (
+                <div className="sm:hidden card-enter">
+                  <Glass className="p-3">
+                    <div className="flex items-center gap-2">
+                      <Search size={15} style={{ color: theme.textSoft }} />
+                      <input type="text" placeholder="Zoek product..." value={search} onChange={e => setSearch(e.target.value)} className="flex-1 bg-transparent outline-none text-sm" style={{ color: theme.text }} autoFocus />
+                      {search && <button onClick={() => setSearch("")} className="text-xs" style={{ color: theme.textFaint }}>✕</button>}
+                    </div>
+                  </Glass>
+                </div>
+              )}
+
               <Glass className="p-5 sm:p-6" style={{ borderTop: `4px solid ${planColor}`, borderRadius: 24 }}>
                 <div className="flex items-center justify-between flex-wrap gap-3">
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: planColor, boxShadow: `0 4px 16px ${planColor}40` }}><Layers size={22} color="white" /></div>
                     <div>
                       <h2 className="text-xl font-bold" style={{ color: theme.text }}>{PLANS[tab]}</h2>
-                      <div className="flex items-center gap-3 text-xs" style={{ color: theme.textSoft }}>
+                      <div className="flex items-center gap-3 flex-wrap text-xs" style={{ color: theme.textSoft }}>
                         {isCharity && <span className="inline-flex items-center gap-1 rounded-md font-bold" style={{ fontSize: 10, padding: "2px 8px", background: "linear-gradient(135deg, rgba(236,72,153,0.15), rgba(168,85,247,0.1))", color: "#ec4899", border: "1px solid rgba(236,72,153,0.2)" }}><Heart size={10} fill="#ec4899" /> Nonprofit</span>}
                         <span>Contract: <b style={{ color: theme.text }}>{contractType}</b></span><span>•</span>
                         <span>Toeslag: <b style={{ color: theme.text }}>{contractType === "A/A" ? "0%" : contractType === "A/M" ? "+5%" : "+20%"}</b></span>
@@ -543,6 +632,9 @@ function AppContent() {
                     </div>
                   </div>
                   <div className="flex gap-2">
+                    <button onClick={() => resetPlan(tab)} title="Reset dit plan" className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-105" style={{ background: theme.inputBg, border: `1px solid ${theme.inputBorder}`, color: theme.textSoft }}>
+                      <RotateCcw size={15} />
+                    </button>
                     {curStepIdx >= 1 && <button onClick={() => switchTab(TABS[curStepIdx - 1])} className="w-10 h-10 rounded-full flex items-center justify-center transition-all" style={{ background: theme.inputBg, border: `1px solid ${theme.inputBorder}`, color: theme.textSoft }}><ChevronLeft size={18} /></button>}
                     <button onClick={() => switchTab(TABS[curStepIdx + 1])} className="text-sm font-semibold transition-all" style={{ borderRadius: 28, padding: "8px 16px", background: `linear-gradient(135deg, ${planColor}, ${planColor}dd)`, color: "white", boxShadow: `0 4px 12px ${planColor}40` }}>
                       {curStepIdx < 3 ? "Volgend plan →" : "Overzicht →"}
@@ -551,30 +643,41 @@ function AppContent() {
                 </div>
               </Glass>
 
-              {categories.map((cat, ci) => {
-                const prods = filteredProducts(cat);
-                if (!prods.length) return null;
-                const CatIcon = CAT_ICONS[cat];
-                const catColor = CAT_COLORS[cat];
-                const ac = prods.filter(p => (quantities[tab]?.[p.id] || 0) > 0 || p.included?.[tab]).length;
-                return (
-                  <div key={cat} className="card-enter" style={{ animationDelay: `${ci * 0.08}s` }}>
-                    <Glass className="p-4 sm:p-6">
-                      <div className="flex items-center justify-between mb-4 pb-4" style={{ borderBottom: `1px solid ${theme.rowBorder}` }}>
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: `${catColor}15`, border: `1px solid ${catColor}20` }}><CatIcon size={18} style={{ color: catColor }} strokeWidth={1.8} /></div>
-                          <div>
-                            <h3 className="text-base font-bold" style={{ color: theme.text }}>{cat}</h3>
-                            <p style={{ fontSize: 11, color: theme.textSoft }}>{prods.length} product{prods.length !== 1 && "en"}</p>
-                          </div>
-                        </div>
-                        {ac > 0 && <div className="flex items-center gap-1 rounded-full text-xs font-bold" style={{ background: catColor, color: "white", padding: "4px 10px", boxShadow: `0 2px 8px ${catColor}60` }}>{ac} <span className="hidden sm:inline ml-1">actief</span></div>}
-                      </div>
-                      {prods.map(p => <ProductRow key={p.id} product={p} planKey={tab} qty={quantities[tab]?.[p.id] || 0} setQty={setQty} surcharge={surcharge} isCharity={isCharity} />)}
-                    </Glass>
-                  </div>
+              {(() => {
+                const allProds = categories.map(cat => filteredProducts(cat));
+                const hasAny = allProds.some(p => p.length > 0);
+                if (!hasAny && search) return (
+                  <Glass className="p-8 text-center card-enter">
+                    <Search size={32} style={{ color: theme.textFaint, margin: "0 auto 12px" }} />
+                    <p className="text-sm font-medium" style={{ color: theme.textMuted }}>Geen producten gevonden voor "{search}"</p>
+                    <button onClick={() => setSearch("")} className="mt-3 text-xs font-semibold" style={{ color: "#3b82f6" }}>Wis zoekopdracht</button>
+                  </Glass>
                 );
-              })}
+                return categories.map((cat, ci) => {
+                  const prods = allProds[ci];
+                  if (!prods.length) return null;
+                  const CatIcon = CAT_ICONS[cat];
+                  const catColor = CAT_COLORS[cat];
+                  const ac = prods.filter(p => (quantities[tab]?.[p.id] || 0) > 0 || p.included?.[tab]).length;
+                  return (
+                    <div key={cat} className="card-enter" style={{ animationDelay: `${ci * 0.08}s` }}>
+                      <Glass className="p-4 sm:p-6">
+                        <div className="flex items-center justify-between mb-4 pb-4" style={{ borderBottom: `1px solid ${theme.rowBorder}` }}>
+                          <div className="flex items-center gap-3">
+                            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: `${catColor}15`, border: `1px solid ${catColor}20` }}><CatIcon size={18} style={{ color: catColor }} strokeWidth={1.8} /></div>
+                            <div>
+                              <h3 className="text-base font-bold" style={{ color: theme.text }}>{cat}</h3>
+                              <p style={{ fontSize: 11, color: theme.textSoft }}>{prods.length} product{prods.length !== 1 && "en"}</p>
+                            </div>
+                          </div>
+                          {ac > 0 && <div className="flex items-center gap-1 rounded-full text-xs font-bold" style={{ background: catColor, color: "white", padding: "4px 10px", boxShadow: `0 2px 8px ${catColor}60` }}>{ac} <span className="hidden sm:inline ml-1">actief</span></div>}
+                        </div>
+                        {prods.map(p => <ProductRow key={p.id} product={p} planKey={tab} qty={quantities[tab]?.[p.id] || 0} setQty={setQty} surcharge={surcharge} isCharity={isCharity} />)}
+                      </Glass>
+                    </div>
+                  );
+                });
+              })()}
 
               <Glass className="p-4 sm:p-6 card-enter" style={{ animationDelay: "0.5s" }}>
                 <div className="flex items-center gap-3 mb-4 pb-4" style={{ borderBottom: `1px solid ${theme.rowBorder}` }}>
@@ -681,38 +784,159 @@ function AppContent() {
         )}
 
         {/* OVERVIEW */}
-        {isOverview && (
-          <div className="w-full space-y-6 card-enter" style={{ maxWidth: 900 }}>
+        {isOverview && (() => {
+          const allResults = { BP: resultBP, E3: resultE3, E5: resultE5 };
+          const activePlans = ["BP", "E3", "E5"].filter(p => allResults[p].items.length > 0);
+
+          const generateQuoteText = () => {
+            let txt = `OFFERTE — ${customer.companyName || "Klant"}\n`;
+            if (customer.contactPerson) txt += `Contact: ${customer.contactPerson}\n`;
+            if (customer.email) txt += `E-mail: ${customer.email}\n`;
+            if (customer.telefoonnummer) txt += `Tel: ${customer.telefoonnummer}\n`;
+            txt += `Datum: ${new Date().toLocaleDateString("nl-NL")} | Contract: ${contractType}${isCharity ? " | Nonprofit" : ""}${margin > 0 ? ` | Marge: ${margin}%` : ""}\n`;
+            txt += `${"═".repeat(60)}\n\n`;
+            if (activePlans.length === 0) {
+              txt += `Geen producten geselecteerd.\n\n`;
+            }
+            for (const plan of activePlans) {
+              const r = allResults[plan];
+              txt += `▸ ${PLANS[plan]} (${r.users} users)\n`;
+              txt += `${"─".repeat(40)}\n`;
+              r.items.forEach(item => { txt += `  ${item.qty}× ${item.name} — €${fmt(item.price)}/u/m = €${fmt(item.lt)}/m\n`; });
+              txt += `\n  Licenties: €${fmt(r.licTotal)}/m\n`;
+              if (r.markup > 0) txt += `  Markup (${margin}%): €${fmt(r.markup)}/m\n`;
+              if (r.beh > 0) txt += `  Beheer (${r.users} users × €${fmt(beheer[plan])}/u/m): €${fmt(r.beh)}/m\n`;
+              txt += `  Totaal: €${fmt(r.totalMnd)}/m | €${fmt(r.totalYr)}/j\n`;
+              if (r.onb > 0) txt += `  Onboarding: €${fmt(r.onb)} (eenmalig)\n`;
+              txt += `  Eerste jaar: €${fmt(r.totalFirstYr)}\n\n`;
+            }
+            txt += `${"═".repeat(60)}\n`;
+            txt += `GRAND TOTAL: ${grandTotal.users} users | €${fmt(grandTotal.totalMnd)}/m | €${fmt(grandTotal.totalYr)}/j | Eerste jaar: €${fmt(grandTotal.totalFirstYr)}\n`;
+            txt += `Gemiddeld €${fmt(grandTotal.perUser)} per user/maand\n\n`;
+            txt += `Alle prijzen excl. BTW · NCE-prijzen mrt 2026 · Hands On ICT — Uw Microsoft Partner`;
+            return txt;
+          };
+
+          const handleCopy = async () => {
+            const ok = await copyToClipboard(generateQuoteText());
+            if (ok) { setCopied(true); setTimeout(() => setCopied(false), 2000); }
+          };
+
+          return (
+          <div className="w-full space-y-6 card-enter" style={{ maxWidth: 1000 }}>
             <Glass className="p-6 sm:p-10">
               <div className="text-center mb-8">
                 <h2 className="text-3xl font-bold mb-2" style={{ color: theme.text }}>Offerte Overzicht</h2>
-                <div className="flex items-center justify-center gap-2 text-sm" style={{ color: theme.textSoft }}>
-                  <span>{customer.companyName || "—"} • {contractType} • {new Date().toLocaleDateString("nl-NL")}</span>
+                <div className="flex items-center justify-center gap-2 flex-wrap text-sm" style={{ color: theme.textSoft }}>
+                  <span>{customer.companyName || "—"}</span>
+                  {customer.contactPerson && <><span>•</span><span>{customer.contactPerson}</span></>}
+                  <span>•</span><span>{contractType}</span>
+                  <span>•</span><span>{new Date().toLocaleDateString("nl-NL")}</span>
                   {isCharity && <span className="inline-flex items-center gap-1 rounded-md font-bold" style={{ fontSize: 10, padding: "2px 8px", background: "linear-gradient(135deg, rgba(236,72,153,0.15), rgba(168,85,247,0.1))", color: "#ec4899", border: "1px solid rgba(236,72,153,0.2)" }}><Heart size={10} fill="#ec4899" /> Nonprofit</span>}
                 </div>
+                {/* Action buttons */}
+                <div className="flex items-center justify-center gap-3 mt-4">
+                  <button onClick={handleCopy} className="flex items-center gap-2 text-sm font-semibold transition-all rounded-full hover:scale-105"
+                    style={{ padding: "8px 16px", background: copied ? "rgba(16,185,129,0.15)" : theme.inputBg, border: `1px solid ${copied ? "rgba(16,185,129,0.3)" : theme.inputBorder}`, color: copied ? "#10b981" : theme.textSoft }}>
+                    {copied ? <><CheckCheck size={14} /> Gekopieerd!</> : <><Copy size={14} /> Kopieer offerte</>}
+                  </button>
+                  <button onClick={() => window.print()} className="flex items-center gap-2 text-sm font-semibold transition-all rounded-full hover:scale-105"
+                    style={{ padding: "8px 16px", background: theme.inputBg, border: `1px solid ${theme.inputBorder}`, color: theme.textSoft }}>
+                    <Printer size={14} /> Print / PDF
+                  </button>
+                  <button onClick={resetAll} className="flex items-center gap-2 text-sm font-semibold transition-all rounded-full hover:scale-105"
+                    style={{ padding: "8px 16px", background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)", color: "#ef4444" }}>
+                    <RotateCcw size={14} /> Nieuw
+                  </button>
+                </div>
               </div>
+
+              {/* Empty state */}
+              {activePlans.length === 0 && (
+                <div className="text-center py-8 mb-4 rounded-2xl" style={{ background: isDark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.02)", border: `1px dashed ${theme.inputBorder}` }}>
+                  <LayoutGrid size={32} style={{ color: theme.textFaint, margin: "0 auto 12px" }} />
+                  <p className="text-sm font-medium" style={{ color: theme.textMuted }}>Geen producten geselecteerd</p>
+                  <p className="text-xs mt-1" style={{ color: theme.textFaint }}>Ga terug naar een plan om producten toe te voegen</p>
+                </div>
+              )}
+
+              {/* Plan summary cards */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
                 {["BP", "E3", "E5"].map(plan => {
-                  const r = plan === "BP" ? resultBP : plan === "E3" ? resultE3 : resultE5;
+                  const r = allResults[plan];
                   const c = PLAN_COLORS[plan];
+                  const hasItems = r.items.length > 0;
                   return (
-                    <div key={plan} className="rounded-2xl p-5 transition-all" style={{ background: isDark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.02)", border: `1px solid ${isDark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)"}`, borderTop: `3px solid ${c}` }}>
-                      <div className="text-xs font-bold uppercase mb-3" style={{ letterSpacing: "0.1em", color: c }}>{PLANS[plan]}</div>
+                    <div key={plan} className="rounded-2xl p-5 transition-all" style={{ background: isDark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.02)", border: `1px solid ${isDark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)"}`, borderTop: `3px solid ${hasItems ? c : (isDark ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)")}`, opacity: hasItems ? 1 : 0.5 }}>
+                      <div className="text-xs font-bold uppercase mb-3" style={{ letterSpacing: "0.1em", color: hasItems ? c : theme.textFaint }}>{PLANS[plan]}</div>
                       <div className="text-2xl font-bold mb-1" style={{ color: theme.text, fontVariantNumeric: "tabular-nums" }}>€{fmt(r.totalMnd)}</div>
-                      <div className="text-xs" style={{ color: theme.textSoft }}>{r.users} users • €{fmt(r.perUser)}/user/mnd</div>
-                      <div className="mt-3 pt-3 space-y-1" style={{ borderTop: `1px solid ${theme.rowBorder}` }}>
-                        <div className="flex justify-between text-xs"><span style={{ color: theme.textSoft }}>Per jaar</span><span style={{ color: theme.text }}>€{fmt(r.totalYr)}</span></div>
-                        {r.onb > 0 && <div className="flex justify-between text-xs"><span style={{ color: theme.textSoft }}>Onboarding</span><span style={{ color: theme.text }}>€{fmt(r.onb)}</span></div>}
-                        <div className="flex justify-between text-xs font-semibold"><span style={{ color: theme.text }}>Eerste jaar</span><span style={{ color: c }}>€{fmt(r.totalFirstYr)}</span></div>
-                      </div>
+                      <div className="text-xs" style={{ color: theme.textSoft }}>{r.users} users{r.users > 0 ? ` • €${fmt(r.perUser)}/user/mnd` : ""}</div>
+                      {hasItems && (
+                        <div className="mt-3 pt-3 space-y-1" style={{ borderTop: `1px solid ${theme.rowBorder}` }}>
+                          <div className="flex justify-between text-xs"><span style={{ color: theme.textSoft }}>Per jaar</span><span style={{ color: theme.text }}>€{fmt(r.totalYr)}</span></div>
+                          {r.onb > 0 && <div className="flex justify-between text-xs"><span style={{ color: theme.textSoft }}>Onboarding</span><span style={{ color: theme.text }}>€{fmt(r.onb)}</span></div>}
+                          <div className="flex justify-between text-xs font-semibold"><span style={{ color: theme.text }}>Eerste jaar</span><span style={{ color: c }}>€{fmt(r.totalFirstYr)}</span></div>
+                        </div>
+                      )}
                     </div>
                   );
                 })}
               </div>
+
+              {/* Detailed line items per plan */}
+              {activePlans.length > 0 && (
+                <div className="space-y-4 mb-8">
+                  <div className="text-xs font-bold uppercase" style={{ letterSpacing: "0.2em", color: theme.textSoft }}>Gedetailleerde specificatie</div>
+                  {activePlans.map(plan => {
+                    const r = allResults[plan];
+                    const c = PLAN_COLORS[plan];
+                    return (
+                      <div key={plan} className="rounded-2xl overflow-hidden" style={{ border: `1px solid ${isDark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)"}` }}>
+                        <div className="px-5 py-3 flex items-center justify-between" style={{ background: isDark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.02)", borderBottom: `1px solid ${theme.rowBorder}` }}>
+                          <span className="text-sm font-bold" style={{ color: c }}>{PLANS[plan]}</span>
+                          <span className="text-xs font-medium" style={{ color: theme.textSoft }}>{r.items.length} product{r.items.length !== 1 ? "en" : ""} • {r.users} users</span>
+                        </div>
+                        <div className="divide-y" style={{ borderColor: theme.rowBorder }}>
+                          {r.items.map(item => (
+                            <div key={item.id} className="flex items-center justify-between px-5 py-2.5">
+                              <div className="flex items-center gap-3" style={{ minWidth: 0 }}>
+                                <span className="text-xs font-bold rounded-md shrink-0" style={{ background: theme.qtyBadgeBg, color: theme.qtyBadgeColor, padding: "2px 8px" }}>{item.qty}×</span>
+                                <span className="text-sm truncate" style={{ color: theme.text }}>{item.name}</span>
+                              </div>
+                              <div className="flex items-center gap-4 shrink-0">
+                                <span className="text-xs" style={{ color: theme.textFaint }}>€{fmt(item.price)}/u/m</span>
+                                <span className="text-sm font-semibold" style={{ color: theme.text, fontVariantNumeric: "tabular-nums", minWidth: 80, textAlign: "right" }}>€{fmt(item.lt)}</span>
+                              </div>
+                            </div>
+                          ))}
+                          {r.markup > 0 && (
+                            <div className="flex items-center justify-between px-5 py-2.5">
+                              <span className="text-sm" style={{ color: "#10b981" }}>Markup ({margin}%)</span>
+                              <span className="text-sm font-semibold" style={{ color: "#10b981", minWidth: 80, textAlign: "right" }}>€{fmt(r.markup)}</span>
+                            </div>
+                          )}
+                          {r.beh > 0 && (
+                            <div className="flex items-center justify-between px-5 py-2.5">
+                              <span className="text-sm" style={{ color: theme.textSoft }}>Beheer ({r.users} users × €{fmt(beheer[plan])}/u/m)</span>
+                              <span className="text-sm font-semibold" style={{ color: theme.text, minWidth: 80, textAlign: "right" }}>€{fmt(r.beh)}</span>
+                            </div>
+                          )}
+                        </div>
+                        <div className="px-5 py-3 flex items-center justify-between" style={{ background: isDark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.02)", borderTop: `2px solid ${c}30` }}>
+                          <span className="text-sm font-bold" style={{ color: theme.text }}>Subtotaal p/m</span>
+                          <span className="text-lg font-bold" style={{ color: c, fontVariantNumeric: "tabular-nums" }}>€{fmt(r.totalMnd)}</span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Grand total */}
               <div className="rounded-2xl p-6" style={{ background: isDark ? "rgba(59,130,246,0.1)" : "rgba(59,130,246,0.05)", border: "1px solid rgba(59,130,246,0.2)" }}>
                 <div className="text-xs font-bold uppercase mb-3" style={{ letterSpacing: "0.1em", color: "#3b82f6" }}>Grand Total — Alle Plannen</div>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  {[["Users", grandTotal.users, false], ["Per maand", grandTotal.totalMnd, true], ["Per jaar", grandTotal.totalYr, true], ["Eerste jaar", grandTotal.totalFirstYr, true]].map(([label, val, isCur]) => (
+                <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+                  {[["Users", grandTotal.users, false], ["Per maand", grandTotal.totalMnd, true], ["Per jaar", grandTotal.totalYr, true], ["Onboarding", grandTotal.onb, true], ["Eerste jaar", grandTotal.totalFirstYr, true]].map(([label, val, isCur]) => (
                     <div key={label}>
                       <div className="uppercase mb-1" style={{ fontSize: 10, letterSpacing: "0.1em", color: theme.textSoft }}>{label}</div>
                       <div className="text-xl font-bold" style={{ color: theme.text, fontVariantNumeric: "tabular-nums" }}>{isCur ? `€${fmt(val)}` : val}</div>
@@ -721,30 +945,34 @@ function AppContent() {
                 </div>
                 {grandTotal.users > 0 && (
                   <div className="mt-3 pt-3 text-sm" style={{ borderTop: "1px solid rgba(59,130,246,0.2)", color: theme.textSoft }}>
-                    Gemiddeld <b style={{ color: theme.text }}>€{fmt(grandTotal.perUser)}</b> per user / maand
+                    Gemiddeld <b style={{ color: theme.text }}>€{fmt(grandTotal.perUser)}</b> per user / maand over alle plannen
                   </div>
                 )}
               </div>
+
+              {/* Validation status */}
               <div className="mt-6 flex items-center justify-center gap-2 p-4 rounded-xl"
                 style={{ background: allValidations.length === 0 ? "rgba(16,185,129,0.1)" : "rgba(239,68,68,0.1)", border: `1px solid ${allValidations.length === 0 ? "rgba(16,185,129,0.2)" : "rgba(239,68,68,0.2)"}` }}>
                 {allValidations.length === 0
-                  ? <><CheckCircle2 size={18} style={{ color: "#10b981" }} /><span className="text-sm font-semibold" style={{ color: "#10b981" }}>✅ Offerte is geldig — geen conflicten</span></>
-                  : <><XCircle size={18} style={{ color: "#ef4444" }} /><span className="text-sm font-semibold" style={{ color: "#ef4444" }}>⛔ {allValidations.length} conflict{allValidations.length !== 1 ? "en" : ""} — corrigeer voor verzending</span></>}
+                  ? <><CheckCircle2 size={18} style={{ color: "#10b981" }} /><span className="text-sm font-semibold" style={{ color: "#10b981" }}>Offerte is geldig — geen conflicten</span></>
+                  : <><XCircle size={18} style={{ color: "#ef4444" }} /><span className="text-sm font-semibold" style={{ color: "#ef4444" }}>{allValidations.length} conflict{allValidations.length !== 1 ? "en" : ""} — corrigeer voor verzending</span></>}
               </div>
-              <p className="text-center mt-6" style={{ fontSize: 11, color: theme.footerColor }}>Alle prijzen excl. BTW · NCE-prijzen feb 2026 · Hands on ICT — Uw Microsoft Partner</p>
+              <p className="text-center mt-6" style={{ fontSize: 11, color: theme.footerColor }}>Alle prijzen excl. BTW · NCE-prijzen mrt 2026 · Hands On ICT — Uw Microsoft Partner</p>
             </Glass>
-            <div className="flex justify-center">
+            <div className="flex justify-center gap-3">
               <button onClick={() => switchTab("CLIENT")} className="flex items-center gap-2 font-semibold transition-all"
                 style={{ ...S.btn(theme.resetBg, theme.resetColor), border: `1px solid ${theme.resetBorder}` }}>
                 <ChevronLeft size={16} /> Terug naar begin
               </button>
             </div>
           </div>
-        )}
+          );
+        })()}
       </main>
 
-      <footer className="relative z-10 text-center py-6 mt-8">
-        <p style={{ fontSize: 11, color: theme.footerColor }}>Prijzen onder voorbehoud · © {new Date().getFullYear()} Hands On ICT</p>
+      <footer className="relative z-10 text-center py-6 mt-8 no-print">
+        <p style={{ fontSize: 11, color: theme.footerColor }}>Prijzen onder voorbehoud · NCE-prijzen mrt 2026 · © {new Date().getFullYear()} Hands On ICT</p>
+        <p style={{ fontSize: 10, color: theme.textFaint, marginTop: 4 }}>Data wordt automatisch opgeslagen in je browser</p>
       </footer>
     </div>
   );

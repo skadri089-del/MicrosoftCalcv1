@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M365 Calculator — Handleiding</title>
+<style>
+  @media print { body { font-size: 11pt; } .no-print { display: none; } @page { margin: 2cm; } }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', -apple-system, sans-serif; color: #242424; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 40px 24px; }
+  h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+  h1 span { color: #0078D4; }
+  h2 { font-size: 20px; font-weight: 700; margin-top: 36px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid #0078D4; }
+  h3 { font-size: 15px; font-weight: 600; margin-top: 20px; margin-bottom: 8px; color: #333; }
+  p { margin-bottom: 12px; font-size: 14px; }
+  .subtitle { color: #666; font-size: 14px; margin-bottom: 32px; }
+  .logo { display: inline-block; width: 32px; height: 32px; vertical-align: middle; margin-right: 12px; }
+  .logo rect:nth-child(1) { fill: #F25022; }
+  .logo rect:nth-child(2) { fill: #7FBA00; }
+  .logo rect:nth-child(3) { fill: #00A4EF; }
+  .logo rect:nth-child(4) { fill: #FFB900; }
+  .step { background: #F5F5F5; border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; border-left: 4px solid #0078D4; }
+  .step-num { display: inline-block; width: 28px; height: 28px; background: #0078D4; color: white; border-radius: 50%; text-align: center; line-height: 28px; font-size: 13px; font-weight: 700; margin-right: 10px; }
+  .step h3 { display: inline; margin: 0; }
+  .step p { margin-top: 8px; margin-bottom: 0; }
+  .tip { background: #E8F4FD; border-radius: 8px; padding: 12px 16px; margin: 12px 0; font-size: 13px; border-left: 3px solid #0078D4; }
+  .tip strong { color: #0078D4; }
+  .warn { background: #FFF8E1; border-left-color: #FFB900; }
+  .warn strong { color: #FFB900; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 13px; }
+  th { background: #0078D4; color: white; padding: 10px 12px; text-align: left; font-weight: 600; }
+  td { padding: 8px 12px; border-bottom: 1px solid #E0E0E0; }
+  tr:nth-child(even) td { background: #FAFAFA; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .badge-blue { background: #E8F4FD; color: #0078D4; }
+  .badge-yellow { background: #FFF8E1; color: #FFB900; }
+  .badge-green { background: #F0F8E8; color: #7FBA00; }
+  .badge-red { background: #FDEEEE; color: #F25022; }
+  .download-btn { display: inline-block; background: #0078D4; color: white; padding: 12px 28px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; margin: 20px 0; }
+  .download-btn:hover { background: #005A9E; }
+  ul { margin: 8px 0 16px 20px; font-size: 14px; }
+  li { margin-bottom: 6px; }
+  .footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #E0E0E0; font-size: 11px; color: #999; text-align: center; }
+  .toc { background: #F5F5F5; border-radius: 12px; padding: 20px 24px; margin-bottom: 32px; }
+  .toc h3 { margin-top: 0; margin-bottom: 10px; }
+  .toc a { color: #0078D4; text-decoration: none; font-size: 14px; display: block; padding: 3px 0; }
+  .toc a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<div class="no-print">
+  <button class="download-btn" onclick="window.print()">Download als PDF</button>
+</div>
+
+<h1>
+  <svg class="logo" viewBox="0 0 21 21"><rect width="10" height="10" fill="#F25022"/><rect x="11" width="10" height="10" fill="#7FBA00"/><rect y="11" width="10" height="10" fill="#00A4EF"/><rect x="11" y="11" width="10" height="10" fill="#FFB900"/></svg>
+  <span>M365</span> Calculator — Handleiding
+</h1>
+<p class="subtitle">Microsoft 365 licentie-calculatie en advies tool</p>
+
+<div class="toc">
+  <h3>Inhoudsopgave</h3>
+  <a href="#starten">1. Aan de slag</a>
+  <a href="#klant">2. Klantgegevens invoeren</a>
+  <a href="#plan">3. Een plan configureren</a>
+  <a href="#advies">4. Licentie-advies</a>
+  <a href="#overzicht">5. Overzicht en export</a>
+  <a href="#producten">6. Producten en prijzen</a>
+  <a href="#tips">7. Tips en trucs</a>
+</div>
+
+<!-- ════════════════════════════════ -->
+
+<h2 id="starten">1. Aan de slag</h2>
+
+<p>De M365 Calculator helpt je om snel en accuraat Microsoft 365 licentie-offertes samen te stellen. Je kunt:</p>
+<ul>
+  <li>Licentiekosten berekenen per plan (Business, E3, E5)</li>
+  <li>Bestaande licenties analyseren en besparingen vinden</li>
+  <li>Offertes exporteren als CSV, e-mail of print</li>
+</ul>
+
+<h3>Snelstart</h3>
+<div class="step">
+  <span class="step-num">1</span><h3>Vul klantgegevens in</h3>
+  <p>Bedrijfsnaam en contactpersoon zijn verplicht. Contract, marge en nonprofit zijn optioneel.</p>
+</div>
+<div class="step">
+  <span class="step-num">2</span><h3>Kies een plan</h3>
+  <p>Klik op Business, E3 of E5. Of gebruik een template voor een snelle start.</p>
+</div>
+<div class="step">
+  <span class="step-num">3</span><h3>Stel aantallen in</h3>
+  <p>Typ het aantal users direct in het snelle invoerveld, of open categorieën voor add-ons.</p>
+</div>
+<div class="step">
+  <span class="step-num">4</span><h3>Bekijk het overzicht</h3>
+  <p>Klik "Overzicht →" voor de samenvatting. Kopieer, print of e-mail de offerte.</p>
+</div>
+
+<!-- ════════════════════════════════ -->
+
+<h2 id="klant">2. Klantgegevens invoeren</h2>
+
+<h3>Verplichte velden</h3>
+<ul>
+  <li><strong>Bedrijfsnaam</strong> — de naam van de klant</li>
+  <li><strong>Contactpersoon</strong> — de naam van het aanspreekpunt</li>
+</ul>
+
+<h3>Optionele velden</h3>
+<ul>
+  <li><strong>E-mailadres</strong> — wordt gebruikt voor de e-mail export functie</li>
+  <li><strong>Telefoonnummer</strong> — voor de offerte</li>
+</ul>
+
+<h3>Contractvorm</h3>
+<table>
+  <tr><th>Type</th><th>Betekenis</th><th>Toeslag</th></tr>
+  <tr><td><span class="badge badge-blue">Jaarlijks</span></td><td>Jaarlijks commitment, jaarlijkse betaling (A/A)</td><td>Geen</td></tr>
+  <tr><td><span class="badge badge-yellow">Jaar/mnd</span></td><td>Jaarlijks commitment, maandelijkse betaling (A/M)</td><td>+5%</td></tr>
+  <tr><td><span class="badge badge-red">Maandelijks</span></td><td>Maandelijks commitment en betaling (M/M)</td><td>+20%</td></tr>
+</table>
+
+<h3>Geavanceerde opties (▸ Meer)</h3>
+<ul>
+  <li><strong>Marge</strong> — percentage dat bovenop de licentiekosten wordt berekend (0-100%). Gebruikelijk: 8-15%.</li>
+  <li><strong>Nonprofit</strong> — schakel in voor ANBI/stichtingen. Geeft tot 75% korting op Microsoft-licenties.</li>
+</ul>
+
+<div class="tip">
+  <strong>Tip:</strong> Als je marge of nonprofit hebt ingesteld en het geavanceerd-paneel sluit, zie je een indicator naast de "Meer" knop.
+</div>
+
+<!-- ════════════════════════════════ -->
+
+<h2 id="plan">3. Een plan configureren</h2>
+
+<h3>Plan kiezen</h3>
+<p>Er zijn drie manieren om te starten:</p>
+<ul>
+  <li><strong>Plan-knoppen</strong> — klik direct op Business, E3 of E5</li>
+  <li><strong>Templates</strong> — kies een vooraf ingevuld scenario (Kantoor, Security, Budget, Hybride)</li>
+  <li><strong>Licentie-advies</strong> — voer bestaande licenties in voor optimalisatie</li>
+</ul>
+
+<h3>Producten selecteren</h3>
+<p>Op de plan-tab zie je bovenaan een <strong>snelle invoer</strong> voor het basisaantal users. Daaronder staan de productcategorieën:</p>
+
+<table>
+  <tr><th>Categorie</th><th>Voorbeelden</th></tr>
+  <tr><td><span class="badge badge-blue">Basislicenties</span></td><td>E3, E5, Business Premium, F1, F3</td></tr>
+  <tr><td><span class="badge badge-green">Productiviteit & AI</span></td><td>Copilot, Power BI, Visio, Project</td></tr>
+  <tr><td><span class="badge badge-blue">Telefonie</span></td><td>Teams Phone, Calling Plan, Audio Conferencing</td></tr>
+  <tr><td><span class="badge badge-red">Security</span></td><td>Defender Suite, Entra ID P2, individuele Defender componenten</td></tr>
+  <tr><td><span class="badge badge-yellow">Compliance</span></td><td>Purview Suite (DLP, eDiscovery, Audit)</td></tr>
+  <tr><td>Endpoint & Beheer</td><td>Intune Suite, Entra Suite, Windows 365</td></tr>
+  <tr><td>Storage</td><td>Exchange Archiving, SharePoint Storage, Exchange Online</td></tr>
+</table>
+
+<div class="tip">
+  <strong>Tip:</strong> Categorieën zijn inklapbaar. Klik op de header om te openen/sluiten. Categorieën met actieve producten openen automatisch.
+</div>
+
+<h3>"Gratis in E5" badge</h3>
+<p>Op de BP en E3 tabs zie je een groene badge bij producten die gratis zijn in E5 (zoals Teams Phone, Defender, Power BI). Dit helpt bij de keuze tussen E3+add-ons of E5.</p>
+
+<h3>Suite-producten</h3>
+<p>Producten zoals "Defender Suite" bevatten meerdere componenten. Klik op "X componenten bekijken" om te zien wat erin zit.</p>
+
+<h3>Beheer & Onboarding</h3>
+<p>In de sidebar (rechts op desktop) kun je beheerkosten per user/mnd en eenmalige onboarding-kosten instellen. Deze verschijnen pas als je users hebt geselecteerd.</p>
+
+<h3>Validatie</h3>
+<p>De app controleert automatisch op fouten:</p>
+<ul>
+  <li>Copilot zonder basislicentie</li>
+  <li>Calling Plan zonder Teams Phone</li>
+  <li>Dubbele Defender-licenties (suite + losse componenten)</li>
+  <li>Business plannen boven 300 users</li>
+  <li>E3+E5 mix met tenant-level security waarschuwing</li>
+</ul>
+<p>Bij sommige fouten verschijnt een <strong>fix-knop</strong> waarmee je het probleem met één klik kunt oplossen.</p>
+
+<!-- ════════════════════════════════ -->
+
+<h2 id="advies">4. Licentie-advies</h2>
+
+<p>Heeft de klant al Microsoft-licenties? Gebruik het advies-hulpmiddel om besparingen te vinden.</p>
+
+<h3>Hoe het werkt</h3>
+<div class="step">
+  <span class="step-num">1</span><h3>Licenties invoeren</h3>
+  <p>Kies een voorbeeldscenario of voer handmatig in: product, aantal, en huidige prijs per user.</p>
+</div>
+<div class="step">
+  <span class="step-num">2</span><h3>Advies bekijken</h3>
+  <p>De optimizer analyseert automatisch en toont besparingen, waarschuwingen en suggesties.</p>
+</div>
+<div class="step">
+  <span class="step-num">3</span><h3>Toepassen</h3>
+  <p>Klik "Advies overnemen en doorgaan" — de optimale configuratie wordt overgenomen in de calculator.</p>
+</div>
+
+<h3>Optimalisatieregels</h3>
+<table>
+  <tr><th>Regel</th><th>Type</th></tr>
+  <tr><td>E3 + 3+ security add-ons → E5 is goedkoper</td><td><span class="badge badge-green">Besparing</span></td></tr>
+  <tr><td>Te duur ingekocht vs CSP-prijs</td><td><span class="badge badge-green">Besparing</span></td></tr>
+  <tr><td>Dubbele Defender-licenties</td><td><span class="badge badge-green">Besparing</span></td></tr>
+  <tr><td>E5 users betalen voor inbegrepen add-ons</td><td><span class="badge badge-green">Besparing</span></td></tr>
+  <tr><td>Exchange Online standalone naast M365</td><td><span class="badge badge-green">Besparing</span></td></tr>
+  <tr><td>Business > 300 users</td><td><span class="badge badge-yellow">Waarschuwing</span></td></tr>
+  <tr><td>Geen security actief</td><td><span class="badge badge-yellow">Waarschuwing</span></td></tr>
+  <tr><td>Teams Phone zonder Calling Plan</td><td><span class="badge badge-yellow">Waarschuwing</span></td></tr>
+  <tr><td>Geen Copilot bij 10+ users</td><td><span class="badge badge-blue">Suggestie</span></td></tr>
+  <tr><td>Mix Business + Enterprise</td><td><span class="badge badge-blue">Suggestie</span></td></tr>
+</table>
+
+<!-- ════════════════════════════════ -->
+
+<h2 id="overzicht">5. Overzicht en export</h2>
+
+<h3>Grand Total</h3>
+<p>Bovenaan het overzicht zie je het totale maandelijkse bedrag, het aantal users, en de kosten per user. Daaronder staan de plan-kaarten — klik erop om dat plan te bewerken.</p>
+
+<h3>Export opties</h3>
+<table>
+  <tr><th>Optie</th><th>Wat het doet</th></tr>
+  <tr><td><strong>Kopieer</strong></td><td>Kopieert de volledige offerte als tekst naar je klembord</td></tr>
+  <tr><td><strong>Print</strong></td><td>Opent het print-dialoog (Ctrl+P). Sla op als PDF voor een digitaal document.</td></tr>
+  <tr><td><strong>CSV</strong></td><td>Download een Excel-compatibel CSV-bestand met alle regels</td></tr>
+  <tr><td><strong>E-mail</strong></td><td>Opent je e-mailclient met de offerte als body en het klant-adres ingevuld</td></tr>
+</table>
+
+<h3>Extra analyses</h3>
+<ul>
+  <li><strong>Per-user kostenopbouw</strong> — uitklapbare tabel met licentie, markup en beheer per user per plan</li>
+  <li><strong>Contractanalyse</strong> — toont looptijd, jaarkosten, 3-jarig totaal en bespaartip bij maandelijks contract</li>
+</ul>
+
+<!-- ════════════════════════════════ -->
+
+<h2 id="producten">6. Producten en prijzen</h2>
+
+<h3>Basisplannen</h3>
+<table>
+  <tr><th>Plan</th><th>Prijs/user/mnd</th><th>Max users</th><th>Kenmerken</th></tr>
+  <tr><td>Business Basic</td><td>€5,60</td><td>300</td><td>Web-apps, e-mail, Teams</td></tr>
+  <tr><td>Business Standard</td><td>€11,70</td><td>300</td><td>+ Desktop apps</td></tr>
+  <tr><td>Business Premium</td><td>€20,60</td><td>300</td><td>+ Intune, Defender</td></tr>
+  <tr><td>Enterprise E3</td><td>€36,50</td><td>Onbeperkt</td><td>Enterprise standaard</td></tr>
+  <tr><td>Enterprise E5</td><td>€56,20</td><td>Onbeperkt</td><td>Alles inbegrepen</td></tr>
+  <tr><td>F1 (Frontline)</td><td>€2,10</td><td>Onbeperkt</td><td>Web only</td></tr>
+  <tr><td>F3 (Frontline)</td><td>€9,40</td><td>Onbeperkt</td><td>Web + beperkt desktop</td></tr>
+</table>
+
+<div class="tip warn">
+  <strong>Let op:</strong> Business-plannen zijn gelimiteerd tot 300 users per tenant. Boven 300 users moet je Enterprise (E3/E5) gebruiken.
+</div>
+
+<h3>Wat zit er in E5 dat niet in E3 zit?</h3>
+<ul>
+  <li>Microsoft Defender Suite (Endpoint, Office 365, Identity, Cloud Apps)</li>
+  <li>Microsoft Purview Suite (DLP, eDiscovery, Insider Risk)</li>
+  <li>Teams Phone Standard</li>
+  <li>Audio Conferencing</li>
+  <li>Power BI Pro</li>
+  <li>Entra ID P2</li>
+</ul>
+<p>Als een E3-klant 3 of meer van deze add-ons nodig heeft, is E5 vaak goedkoper.</p>
+
+<!-- ════════════════════════════════ -->
+
+<h2 id="tips">7. Tips en trucs</h2>
+
+<h3>Sneltoetsen</h3>
+<ul>
+  <li><strong>Stepper ingedrukt houden</strong> — de +/- knoppen versnellen automatisch bij ingedrukt houden</li>
+  <li><strong>Zoeken</strong> — gebruik de zoekbalk (rechts bovenaan op plan-tabs) om producten snel te vinden</li>
+  <li><strong>Templates</strong> — de 4 template-knoppen op de startpagina vullen een compleet scenario in met één klik</li>
+  <li><strong>Demo data</strong> — klik "demo data" onderaan de startpagina om de app te verkennen met voorbeelddata</li>
+</ul>
+
+<h3>Veelgestelde vragen</h3>
+
+<h3>Worden mijn gegevens opgeslagen?</h3>
+<p>Ja, alle invoer wordt automatisch opgeslagen in je browser (localStorage). Als je de pagina herlaadt, zijn je gegevens er nog. De licentie-advies invoer wordt apart opgeslagen.</p>
+
+<h3>Kan ik meerdere plannen combineren?</h3>
+<p>Ja, dat is de standaard in de praktijk. De meeste organisaties gebruiken E3 voor kantoormedewerkers en F3 voor frontline workers. Configureer elk plan apart via de tabs.</p>
+
+<h3>Hoe reset ik alles?</h3>
+<p>Op het overzicht staat onderaan "Nieuwe offerte starten". Dit wist alle gegevens na bevestiging.</p>
+
+<h3>Kloppen de prijzen?</h3>
+<p>De prijzen zijn gebaseerd op Microsoft NCE CSP-lijstprijzen. Controleer altijd de actuele prijzen bij je distributeur of in het Microsoft Partner Center.</p>
+
+<div class="footer">
+  M365 Calculator — Alle prijzen excl. BTW · Onder voorbehoud · Prijzen NCE maart 2026
+</div>
+
+</body>
+</html>

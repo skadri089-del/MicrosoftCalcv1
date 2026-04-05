@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>M365 Calculator — Handleiding</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', -apple-system, sans-serif; color: #1E2A3A; line-height: 1.7; padding: 40px; max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; color: #162030; }
+  h2 { font-size: 20px; font-weight: 700; margin-top: 40px; margin-bottom: 12px; color: #4A7FBF; border-bottom: 2px solid #E8ECF2; padding-bottom: 6px; }
+  h3 { font-size: 16px; font-weight: 600; margin-top: 24px; margin-bottom: 8px; color: #2C3E54; }
+  p { margin-bottom: 12px; font-size: 14px; }
+  .subtitle { font-size: 14px; color: #5E7289; margin-bottom: 24px; }
+  .version { font-size: 11px; color: #8DA0B5; margin-bottom: 32px; }
+  .step { background: #F4F7FA; border-left: 3px solid #4A7FBF; padding: 16px 20px; border-radius: 0 8px 8px 0; margin-bottom: 16px; }
+  .step-number { display: inline-block; width: 24px; height: 24px; background: #4A7FBF; color: white; border-radius: 50%; text-align: center; line-height: 24px; font-size: 12px; font-weight: 700; margin-right: 8px; }
+  .tip { background: #F0F7F2; border-left: 3px solid #5A9E6F; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 12px 0; font-size: 13px; }
+  .tip::before { content: "💡 "; }
+  .warning { background: #FFF8F0; border-left: 3px solid #C49A3C; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 12px 0; font-size: 13px; }
+  .warning::before { content: "⚠️ "; }
+  ul { margin: 8px 0 16px 24px; font-size: 14px; }
+  li { margin-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+  th { background: #F4F7FA; padding: 10px 12px; text-align: left; font-weight: 600; border-bottom: 2px solid #E0E5EC; }
+  td { padding: 8px 12px; border-bottom: 1px solid #E8ECF2; }
+  .key { display: inline-block; background: #E8ECF2; padding: 2px 8px; border-radius: 4px; font-family: monospace; font-size: 12px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+  .badge-blue { background: #EBF0F7; color: #4A7FBF; }
+  .badge-green { background: #EDF5F0; color: #5A9E6F; }
+  .badge-gold { background: #F7F3EB; color: #C49A3C; }
+  hr { border: none; border-top: 1px solid #E8ECF2; margin: 32px 0; }
+  .cover { text-align: center; padding: 60px 0 40px; margin-bottom: 20px; }
+  .cover h1 { font-size: 36px; margin-bottom: 4px; }
+  .cover .logo { display: flex; gap: 3px; justify-content: center; margin-bottom: 24px; }
+  .cover .logo div { width: 16px; height: 16px; border-radius: 3px; }
+  @media print { body { padding: 20px; } h2 { page-break-before: auto; } .step { break-inside: avoid; } .cover { page-break-after: always; } }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="logo">
+    <div style="background:#D4604E"></div>
+    <div style="background:#6AA87A"></div>
+    <div style="background:#5B9EC4"></div>
+    <div style="background:#C9A44A"></div>
+  </div>
+  <h1>M365 Calculator</h1>
+  <p class="subtitle">Handleiding voor het maken van Microsoft 365 licentie-offertes</p>
+  <p class="version">Versie april 2026 · 63 producten · 10 categorieën</p>
+</div>
+
+<div style="background:#F4F7FA;border-radius:8px;padding:16px 20px;margin:24px 0;">
+<h3 style="margin-top:0;font-size:13px;color:#4A7FBF;">Inhoudsopgave</h3>
+<ol style="font-size:13px;margin:8px 0 0 20px;columns:2;column-gap:24px;">
+  <li>Overzicht</li>
+  <li>Aan de slag</li>
+  <li>Producten configureren</li>
+  <li>Meerdere plannen</li>
+  <li>Offerte bekijken & exporteren</li>
+  <li>Licentie-advies</li>
+  <li>Handige functies</li>
+  <li>Veelgestelde vragen</li>
+  <li>Tips voor een goede offerte</li>
+  <li>Productoverzicht per plan</li>
+  <li>Probleemoplossing</li>
+</ol>
+</div>
+
+<hr>
+
+<h2>1. Overzicht</h2>
+<p>De M365 Calculator is een tool waarmee je snel en nauwkeurig Microsoft 365 licentie-offertes kunt maken voor klanten. De tool ondersteunt:</p>
+<ul>
+  <li><strong>63 Microsoft 365 producten</strong> verdeeld over 10 categorieën (Basislicenties, Security, Telefonie, Dynamics 365, Power Platform, etc.)</li>
+  <li><strong>3 plantypen:</strong> Business Premium (BP), Enterprise E3 en Enterprise E5</li>
+  <li><strong>Nonprofit/charity prijzen</strong> voor goede doelen en stichtingen</li>
+  <li><strong>NCE contractvormen:</strong> Jaarlijks (A/A), Jaar/maand (A/M, +5%) en Maandelijks (M/M, +20%)</li>
+  <li><strong>MSP marge-berekening</strong> voor je eigen winstmarge</li>
+  <li><strong>Beheerkosten en onboarding</strong> als aparte diensten</li>
+  <li><strong>Licentie-adviesmodule</strong> om bestaande licenties te optimaliseren</li>
+  <li><strong>Export</strong> naar tekst, CSV, PDF en e-mail</li>
+</ul>
+
+<div style="background:linear-gradient(135deg,#EBF0F7,#EDF5F0);border-radius:8px;padding:20px 24px;margin:24px 0;border:1px solid rgba(74,127,191,0.1);">
+<h3 style="margin-top:0;color:#4A7FBF;">⚡ Snel starten in 5 stappen</h3>
+<ol style="font-size:14px;margin:8px 0 0 20px;">
+  <li><strong>Vul klantgegevens in</strong> — Bedrijfsnaam en contactpersoon (verplicht)</li>
+  <li><strong>Kies contractvorm</strong> — Jaarlijks is het voordeligst</li>
+  <li><strong>Selecteer een plan</strong> — BP (MKB), E3 (Enterprise) of E5 (Security-first)</li>
+  <li><strong>Voer het aantal users in</strong> en voeg add-ons toe (Copilot, Defender, etc.)</li>
+  <li><strong>Ga naar Overzicht</strong> en exporteer als PDF, CSV of e-mail</li>
+</ol>
+<p style="font-size:12px;color:#5E7289;margin-top:12px;margin-bottom:0;">Of klik op een <strong>demo scenario</strong> onderaan de startpagina om direct een complete offerte te zien.</p>
+</div>
+
+<h2>2. Aan de slag</h2>
+
+<h3>2.1 De startpagina</h3>
+<p>Als je de app opent, zie je de <strong>Klantgegevens</strong> pagina. Dit is altijd je startpunt.</p>
+
+<div class="step">
+  <span class="step-number">1</span>
+  <strong>Vul de klantgegevens in</strong><br>
+  Vul minimaal de <strong>Bedrijfsnaam</strong> en <strong>Contactpersoon</strong> in (verplichte velden, gemarkeerd met *). Het e-mailadres is optioneel maar wordt gebruikt bij het versturen van de offerte per e-mail.
+</div>
+
+<div class="step">
+  <span class="step-number">2</span>
+  <strong>Kies de contractvorm</strong><br>
+  Selecteer hoe de klant wil betalen:
+  <ul>
+    <li><span class="badge badge-green">Voordeligst</span> <strong>Jaarlijks (A/A)</strong> — 12 maanden vast, jaarlijkse vooruitbetaling. Laagste prijs.</li>
+    <li><span class="badge badge-gold">5% toeslag</span> <strong>Jaar/maand (A/M)</strong> — 12 maanden vast, maandelijkse betaling.</li>
+    <li><span class="badge" style="background:#FAEFEF;color:#C4635A;">20% toeslag</span> <strong>Maandelijks (M/M)</strong> — Flexibel, per maand opzegbaar. Hoogste prijs.</li>
+  </ul>
+</div>
+
+<div class="step">
+  <span class="step-number">3</span>
+  <strong>Stel de marge in (optioneel)</strong><br>
+  Klik op <strong>"Geavanceerd"</strong> om je MSP-marge (%) en nonprofit-status in te stellen. De marge wordt automatisch berekend bovenop de licentiekosten.
+</div>
+
+<div class="tip">Je kunt ook een <strong>demo scenario</strong> laden onderaan de pagina om direct een complete offerte te zien. Er zijn 5 scenario's beschikbaar: MKB, Enterprise, Security-first, Hybride en Nonprofit.</div>
+
+<h3>2.2 Een plan kiezen</h3>
+<p>Kies één van de drie Microsoft 365 plannen:</p>
+
+<table>
+  <tr><th>Plan</th><th>Geschikt voor</th><th>Vanaf</th><th>Max users</th></tr>
+  <tr><td><strong>Business Premium</strong></td><td>MKB tot 300 medewerkers</td><td>€20,60/user/mnd</td><td>300</td></tr>
+  <tr><td><strong>Enterprise E3</strong></td><td>Middelgrote tot grote organisaties</td><td>€36,50/user/mnd</td><td>Onbeperkt</td></tr>
+  <tr><td><strong>Enterprise E5</strong></td><td>Organisaties met hoge security-eisen</td><td>€56,20/user/mnd</td><td>Onbeperkt</td></tr>
+</table>
+
+<div class="tip">Niet zeker welk plan? Klik op <strong>"Licentie-advies"</strong> (groene knop rechtsboven) om bestaande licenties te analyseren en besparingsadvies te krijgen.</div>
+
+<h2>3. Producten configureren</h2>
+
+<h3>3.1 Users invoeren</h3>
+<p>Na het kiezen van een plan kom je op de <strong>configuratiepagina</strong>. Hier zie je bovenaan twee invoervelden:</p>
+<ul>
+  <li><strong>Basislicentie</strong> — Het aantal volledige gebruikers (bijv. 150 Business Premium users)</li>
+  <li><strong>Frontline (F3)</strong> — Het aantal frontline medewerkers (winkel, magazijn, productie)</li>
+</ul>
+
+<div class="step">
+  <span class="step-number">4</span>
+  <strong>Voer het aantal users in</strong><br>
+  Typ het aantal in het invoerveld. Het totaal en de maandkosten worden direct berekend en getoond.
+</div>
+
+<h3>3.2 Add-ons toevoegen</h3>
+<p>Onder de user-invoer zie je productcategorieën. Klik op een categorie om deze te openen en producten toe te voegen:</p>
+
+<table>
+  <tr><th>Categorie</th><th>Voorbeelden</th></tr>
+  <tr><td>Basislicenties</td><td>Business Premium, E3, E5, F1, F3, Office 365</td></tr>
+  <tr><td>Productiviteit & AI</td><td>Copilot, Power BI Pro, Visio, Project</td></tr>
+  <tr><td>Telefonie & Voice</td><td>Teams Phone, Calling Plan, Audio Conferencing</td></tr>
+  <tr><td>Security — Defender</td><td>Defender Suite, Entra ID P2, Endpoint P2</td></tr>
+  <tr><td>Compliance — Purview</td><td>Purview Suite (DLP, eDiscovery, Audit)</td></tr>
+  <tr><td>Endpoint & Beheer</td><td>Intune Suite, Windows 365, Entra Suite</td></tr>
+  <tr><td>Storage & Archiving</td><td>Exchange Archiving, SharePoint Storage</td></tr>
+  <tr><td>Power Platform</td><td>Power Automate Premium, Power Apps Premium</td></tr>
+  <tr><td>Dynamics 365</td><td>Business Central, Sales, Customer Service</td></tr>
+</table>
+
+<div class="step">
+  <span class="step-number">5</span>
+  <strong>Voeg producten toe met de +/- knoppen</strong><br>
+  Gebruik de stepper (+/-) naast elk product om het aantal in te stellen. Je kunt ook direct een getal intypen. Het subtotaal per categorie wordt automatisch bijgewerkt.
+</div>
+
+<div class="tip"><strong>Sneltoets:</strong> Druk <span class="key">⌘K</span> (Mac) of <span class="key">Ctrl+K</span> (Windows) om snel een product te zoeken.</div>
+
+<div class="tip"><strong>Quick-add:</strong> Als je users hebt ingesteld maar nog geen add-ons, verschijnen er snelknoppen (bijv. "+ Copilot", "+ Defender") die direct het juiste aantal toevoegen.</div>
+
+<h3>3.3 Sidebar — Totalen en diensten</h3>
+<p>Rechts zie je de <strong>sidebar</strong> met:</p>
+<ul>
+  <li><strong>Maandelijks totaal</strong> — Klik op "/ jaar" om te switchen naar jaarweergave</li>
+  <li><strong>Kostenbreakdown</strong> — Visuele balk die laat zien hoeveel van het totaal licenties, marge en beheer is</li>
+  <li><strong>Top 3 kostenposten</strong> — De duurste producten in dit plan</li>
+  <li><strong>Support & beheer</strong> — Voer hier je beheerkosten per user/mnd in</li>
+  <li><strong>Migratie & setup</strong> — Eenmalige onboarding/migratiekosten</li>
+</ul>
+
+<h3>3.4 Validatie</h3>
+<p>De tool controleert automatisch je configuratie op fouten:</p>
+<ul>
+  <li><strong style="color:#C4635A;">Fouten (rood)</strong> — Moeten opgelost worden. Bijv. "Calling Plan vereist Teams Phone"</li>
+  <li><strong style="color:#C49A3C;">Waarschuwingen (goud)</strong> — Optioneel maar belangrijk. Bijv. "Exchange Online is overbodig bij M365"</li>
+</ul>
+<p>Sommige fouten hebben een <strong>"Fix" knop</strong> die het probleem automatisch oplost.</p>
+
+<h3>3.5 Slimme tips</h3>
+<p>Onderaan de productlijst verschijnen <strong>slimme suggesties</strong>:</p>
+<ul>
+  <li><strong>Besparingstips</strong> — Producten die al inbegrepen zijn in je plan (bijv. "Teams Phone is al inbegrepen in E5")</li>
+  <li><strong>Aanbevelingen</strong> — Producten die je misschien vergeet (bijv. "Overweeg Defender Suite")</li>
+  <li><strong>Upgrade-tip</strong> — Als E5 goedkoper is dan E3 + alle add-ons, krijg je een prominente tip</li>
+</ul>
+
+<h2>4. Meerdere plannen</h2>
+<p>Je kunt producten configureren op meerdere plannen tegelijk. Gebruik de <strong>stepper navigatie</strong> bovenaan om te wisselen tussen BP, E3 en E5.</p>
+
+<div class="step">
+  <span class="step-number">6</span>
+  <strong>Configureer elk plan apart</strong><br>
+  Stel voor elk plan de users en add-ons in. De stepper toont een <strong>badge</strong> met het aantal producten per plan.
+</div>
+
+<div class="warning">Let op: Business Premium is beperkt tot 300 gebruikers per tenant. Als je meer nodig hebt, kies Enterprise E3 of E5.</div>
+
+<h2>5. Offerte bekijken & exporteren</h2>
+
+<h3>5.1 Overzichtspagina</h3>
+<p>Klik op <strong>"Overzicht"</strong> om de complete offerte te zien. Hier vind je:</p>
+<ul>
+  <li><strong>Grand Total</strong> — Het totale maandbedrag met per-user kosten</li>
+  <li><strong>Plan cards</strong> — Per plan een samenvatting met users, kosten en per-user prijs</li>
+  <li><strong>Planvergelijking</strong> — Simulatie van dezelfde behoefte als BP, E3 en E5 met advies per plan</li>
+  <li><strong>Specificatie</strong> — Gedetailleerde productlijst per plan</li>
+  <li><strong>Validatiestatus</strong> — Groen = offerte is compleet en klaar om te versturen</li>
+</ul>
+
+<h3>5.2 Exporteren</h3>
+
+<div class="step">
+  <span class="step-number">7</span>
+  <strong>Kies een exportmethode</strong><br>
+  <ul>
+    <li><strong>Kopieer offerte</strong> — Kopieert de volledige offerte als tekst naar je klembord (plak in e-mail of Word)</li>
+    <li><strong>Print</strong> — Opent het afdrukvenster voor papieren offerte</li>
+    <li><strong>PDF</strong> — Downloadt een PDF-bestand van de offerte</li>
+    <li><strong>CSV</strong> — Downloadt een spreadsheet-bestand voor Excel</li>
+    <li><strong>E-mail</strong> — Opent een nieuw e-mailbericht met de offerte als inhoud</li>
+  </ul>
+</div>
+
+<div class="tip"><strong>Pro tip:</strong> De "Kopieer offerte" knop genereert een professioneel opgemaakte offerte met samenvatting, producten per plan, totalen en geldigheid (30 dagen). Plak dit direct in een e-mail naar de klant.</div>
+
+<h3>5.3 Planvergelijking</h3>
+<p>De planvergelijking simuleert dezelfde productbehoefte als BP, E3 en E5. Per plan zie je:</p>
+<ul>
+  <li><strong>Totale maandkosten</strong> en per-user prijs</li>
+  <li><strong>Inbegrepen producten</strong> (groen, €0) — producten die gratis zijn in dat plan</li>
+  <li><strong>Wat je mist</strong> — features die niet beschikbaar zijn bij een lager plan</li>
+  <li><strong>"Kies dit plan als..."</strong> — Contextueel advies waarom je dit plan zou kiezen</li>
+</ul>
+
+<h2>6. Licentie-advies</h2>
+<p>De <strong>Licentie-advies</strong> module analyseert bestaande licenties van een klant en geeft optimalisatie-advies.</p>
+
+<div class="step">
+  <span class="step-number">8</span>
+  <strong>Ga naar Licentie-advies</strong><br>
+  Klik op de groene <strong>"Licentie-advies"</strong> knop op de startpagina, of ga naar de "Advies" tab in de stepper.
+</div>
+
+<div class="step">
+  <span class="step-number">9</span>
+  <strong>Voer huidige licenties in</strong><br>
+  Kies een preset (bijv. "Demo klant") of voer handmatig licenties in:
+  <ul>
+    <li>Selecteer het <strong>product</strong> uit de dropdown (met zoekfunctie)</li>
+    <li>Vul het <strong>aantal</strong> in</li>
+    <li>Vul de <strong>huidige prijs per user</strong> in (wat de klant nu betaalt)</li>
+  </ul>
+</div>
+
+<div class="step">
+  <span class="step-number">10</span>
+  <strong>Bekijk het advies</strong><br>
+  De tool analyseert de licenties en toont:
+  <ul>
+    <li><strong>Besparingsdetails</strong> — Per adviesregel: oude prijs → nieuwe prijs → besparing</li>
+    <li><strong>Huidige vs. nieuwe kosten</strong> — Visuele vergelijking</li>
+    <li><strong>Risico's & aanbevelingen</strong> — Bijv. "Geen security actief" of "Office 365 → Microsoft 365 upgrade"</li>
+  </ul>
+</div>
+
+<div class="step">
+  <span class="step-number">11</span>
+  <strong>Pas het advies toe</strong><br>
+  Klik op <strong>"Advies toepassen op calculator"</strong> om de aanbevolen configuratie over te nemen in de calculator. Je wordt automatisch doorgestuurd naar het juiste plan.
+</div>
+
+<h2>7. Handige functies</h2>
+
+<h3>7.1 Sneltoetsen</h3>
+<table>
+  <tr><th>Toets</th><th>Functie</th></tr>
+  <tr><td><span class="key">⌘K</span> / <span class="key">Ctrl+K</span></td><td>Zoek een product (op plan-tabs)</td></tr>
+  <tr><td><span class="key">Enter</span></td><td>Ga door naar het volgende plan (op de startpagina)</td></tr>
+  <tr><td><span class="key">Esc</span></td><td>Sluit dropdowns en zoekvensters</td></tr>
+</table>
+
+<h3>7.2 Dark mode</h3>
+<p>Klik op het <strong>zon/maan-icoontje</strong> rechtsboven om te wisselen tussen licht en donker thema. Je voorkeur wordt onthouden.</p>
+
+<h3>7.3 Microsoft-links</h3>
+<p>Bij elk product verschijnt bij hover een <strong>↗ icoontje</strong>. Klik hierop om de officiële Microsoft-pagina van dat product te openen. Bij suite-producten (zoals Defender Suite) zijn ook de individuele componenten klikbaar.</p>
+
+<h3>7.4 Auto-save</h3>
+<p>Je offerte wordt automatisch opgeslagen in je browser. Als je de pagina sluit en later terugkomt, is je werk bewaard. Klik op <strong>"Nieuwe offerte"</strong> op de overzichtspagina om alles te wissen.</p>
+
+<h3>7.5 Reset per plan</h3>
+<p>Op elke plan-tab staat een <strong>↻ reset-icoontje</strong> naast de "Overzicht" knop. Hiermee wis je alleen de data van dat specifieke plan.</p>
+
+<h2>8. Veelgestelde vragen</h2>
+
+<h3>Wat is het verschil tussen Office 365 en Microsoft 365?</h3>
+<p>Office 365 bevat alleen de Office-apps en e-mail. Microsoft 365 bevat daarnaast ook Windows-licenties, Intune apparaatbeheer en Defender security. Office 365 is een legacy-product — overweeg altijd Microsoft 365.</p>
+
+<h3>Wanneer kies ik E5 in plaats van E3?</h3>
+<p>E5 is voordeliger als je 3+ security/compliance add-ons nodig hebt. De tool berekent dit automatisch en geeft je een tip als E5 goedkoper is.</p>
+
+<h3>Hoe werken nonprofit-prijzen?</h3>
+<p>Schakel "Nonprofit" in via Geavanceerd op de startpagina. Microsoft biedt tot 75% korting voor erkende goede doelen. Niet alle producten hebben nonprofit-prijzen — de tool toont automatisch de juiste prijs.</p>
+
+<h3>Kloppen de prijzen?</h3>
+<p>De prijzen zijn gebaseerd op de Microsoft CSP-prijslijst (EUR, Nederland). Prijzen kunnen wijzigen — controleer altijd de actuele prijzen in je CSP-portal vóór je een offerte verstuurt.</p>
+
+<h3>Kan ik meerdere plannen combineren?</h3>
+<p>Ja. Je kunt bijv. 100 E3-users voor kantoor + 50 F3-users voor frontline + 10 E5-users voor management configureren. Het totaal wordt automatisch berekend.</p>
+
+<h3>Hoe stel ik beheerkosten in?</h3>
+<p>Ga naar een plan-tab en vul in de sidebar bij <strong>"Support & beheer"</strong> het bedrag per user/maand in (bijv. €3,50). Bij <strong>"Migratie & setup"</strong> vul je het eenmalige bedrag in voor de initiële inrichting (bijv. €2.500). Deze kosten worden bij het totaal opgeteld.</p>
+
+<h3>Wat betekent de kleurenbalk in de sidebar?</h3>
+<p>De balk toont visueel de verdeling van je maandkosten:</p>
+<ul>
+  <li><strong>Plankleur</strong> — Licentiekosten (het grootste deel)</li>
+  <li><strong>Groen</strong> — Je MSP-marge</li>
+  <li><strong>Grijs</strong> — Beheerkosten</li>
+</ul>
+
+<h2>9. Tips voor een goede offerte</h2>
+
+<h3>9.1 Voorbereiding</h3>
+<ul>
+  <li>Vraag de klant naar het <strong>aantal medewerkers per type</strong>: kantoor, frontline, management</li>
+  <li>Vraag of er <strong>bestaande licenties</strong> zijn — gebruik dan de Licentie-advies module</li>
+  <li>Check of de klant in aanmerking komt voor <strong>nonprofit-prijzen</strong></li>
+  <li>Bepaal de gewenste <strong>contractvorm</strong> — jaarlijks is het voordeligst</li>
+</ul>
+
+<h3>9.2 Configuratie</h3>
+<ul>
+  <li>Begin met de <strong>basislicentie</strong> en voeg dan add-ons toe</li>
+  <li>Controleer of <strong>frontline medewerkers</strong> (winkel, productie) een F3-licentie kunnen gebruiken — dat bespaart €27/user/mnd vs E3</li>
+  <li>Overweeg <strong>Copilot</strong> voor kenniswerkers — ROI is hoog bij 4+ uur Office-gebruik per dag</li>
+  <li>Check de <strong>slimme tips</strong> onderaan de productlijst voor besparingen</li>
+</ul>
+
+<h3>9.3 Presentatie</h3>
+<ul>
+  <li>Toon altijd de <strong>per-user prijs per maand</strong> — dat is het getal dat klanten vergelijken</li>
+  <li>Gebruik de <strong>planvergelijking</strong> om te laten zien waarom E5 soms goedkoper is dan E3 + add-ons</li>
+  <li>Stuur de offerte als <strong>PDF of e-mail</strong> — niet als screenshot</li>
+  <li>Vermeld altijd dat prijzen <strong>exclusief BTW</strong> zijn en <strong>onder voorbehoud</strong> van Microsoft-wijzigingen</li>
+</ul>
+
+<h3>9.4 Veelgemaakte fouten</h3>
+<ul>
+  <li>❌ <strong>Calling Plan zonder Teams Phone</strong> — elke Calling Plan vereist een Teams Phone-licentie (1:1)</li>
+  <li>❌ <strong>Copilot Business + Enterprise tegelijk</strong> — kies één van beide, ze kunnen niet gecombineerd worden</li>
+  <li>❌ <strong>Office 365 met Copilot</strong> — Copilot werkt alleen met Microsoft 365, niet met Office 365</li>
+  <li>❌ <strong>Meer dan 300 Business-users</strong> — Business-plannen zijn beperkt tot 300 per tenant</li>
+  <li>❌ <strong>Exchange Online naast M365</strong> — e-mail zit al in je M365-licentie, Exchange Online standalone is overbodig</li>
+  <li>❌ <strong>Defender Suite + losse Defender-componenten</strong> — de Suite bevat alles al, verwijder de losse onderdelen</li>
+</ul>
+
+<h2>10. Productoverzicht per plan</h2>
+
+<h3>Wat zit er in elk plan?</h3>
+
+<table>
+  <tr><th>Feature</th><th>Business Premium</th><th>Enterprise E3</th><th>Enterprise E5</th></tr>
+  <tr><td>Desktop Office apps</td><td>✓ Business</td><td>✓ Enterprise</td><td>✓ Enterprise</td></tr>
+  <tr><td>Windows licentie</td><td>✓ Business</td><td>✓ Enterprise</td><td>✓ Enterprise</td></tr>
+  <tr><td>Exchange e-mail</td><td>✓ 50 GB</td><td>✓ 100 GB</td><td>✓ 100 GB</td></tr>
+  <tr><td>OneDrive opslag</td><td>✓ 1 TB</td><td>✓ Onbeperkt*</td><td>✓ Onbeperkt*</td></tr>
+  <tr><td>Teams</td><td>✓</td><td>✓</td><td>✓</td></tr>
+  <tr><td>Intune (MDM)</td><td>✓ Plan 1</td><td>✓ Plan 1</td><td>✓ Plan 1</td></tr>
+  <tr><td>Entra ID (Identity)</td><td>✓ P1</td><td>✓ P1</td><td>✓ P2</td></tr>
+  <tr><td>Defender security</td><td>✓ For Business</td><td>Add-on</td><td>✓ Volledige suite</td></tr>
+  <tr><td>Teams Phone</td><td>Add-on</td><td>Add-on</td><td>✓ Inbegrepen</td></tr>
+  <tr><td>Power BI Pro</td><td>Add-on</td><td>Add-on</td><td>✓ Inbegrepen</td></tr>
+  <tr><td>Purview compliance</td><td>Beperkt</td><td>Basis</td><td>✓ Volledige suite</td></tr>
+  <tr><td>Audio Conferencing</td><td>Add-on</td><td>Add-on</td><td>✓ Inbegrepen</td></tr>
+  <tr><td>Max gebruikers</td><td>300</td><td>Onbeperkt</td><td>Onbeperkt</td></tr>
+</table>
+<p style="font-size:11px;color:#8DA0B5;">* OneDrive "onbeperkt" is 1 TB standaard, uitbreidbaar door admin tot 5 TB+</p>
+
+<h2>11. Probleemoplossing</h2>
+
+<h3>De offerte is leeg na het openen van de app</h3>
+<p>De offerte wordt opgeslagen in je browser (localStorage). Als je een andere browser gebruikt of de browserdata hebt gewist, is de offerte verdwenen. Exporteer altijd je offerte als PDF of CSV voordat je de browser sluit.</p>
+
+<h3>Ik zie rode foutmeldingen</h3>
+<p>Rode meldingen zijn validatiefouten die opgelost moeten worden voordat de offerte correct is. Klik op de <strong>"Fix" knop</strong> (indien beschikbaar) of lees de melding voor instructies.</p>
+
+<h3>De prijzen lijken niet te kloppen</h3>
+<p>Controleer of je de juiste <strong>contractvorm</strong> hebt geselecteerd — Maandelijks (M/M) is 20% duurder dan Jaarlijks (A/A). Controleer ook of <strong>Nonprofit</strong> aan/uit staat. Raadpleeg altijd je CSP-portal voor de meest actuele prijzen.</p>
+
+<h3>Ik kan niet meer dan 300 users invoeren bij Business Premium</h3>
+<p>Business-plannen zijn beperkt tot 300 gebruikers per tenant. Gebruik Enterprise E3 of E5 voor meer dan 300 gebruikers.</p>
+
+<h2>12. Woordenlijst</h2>
+<table>
+  <tr><th>Term</th><th>Betekenis</th></tr>
+  <tr><td><strong>NCE</strong></td><td>New Commerce Experience — Microsoft's huidige licentiemodel met jaarlijkse/maandelijkse commitments</td></tr>
+  <tr><td><strong>CSP</strong></td><td>Cloud Solution Provider — het kanaal waardoor MSP's Microsoft-licenties verkopen</td></tr>
+  <tr><td><strong>MSP</strong></td><td>Managed Service Provider — IT-bedrijf dat licenties en beheer levert aan klanten</td></tr>
+  <tr><td><strong>Marge</strong></td><td>Het winstpercentage dat de MSP bovenop de licentiekosten rekent</td></tr>
+  <tr><td><strong>Surcharge</strong></td><td>Toeslag bij maandelijkse betaling: +5% (A/M) of +20% (M/M) t.o.v. jaarlijkse betaling</td></tr>
+  <tr><td><strong>A/A</strong></td><td>Annual/Annual — Jaarlijks commitment, jaarlijkse betaling (voordeligst)</td></tr>
+  <tr><td><strong>A/M</strong></td><td>Annual/Monthly — Jaarlijks commitment, maandelijkse betaling (+5%)</td></tr>
+  <tr><td><strong>M/M</strong></td><td>Monthly/Monthly — Maandelijks commitment, maandelijkse betaling (+20%, flexibel)</td></tr>
+  <tr><td><strong>Tenant</strong></td><td>De Microsoft 365 omgeving van een organisatie — alle licenties zitten in één tenant</td></tr>
+  <tr><td><strong>F1/F3</strong></td><td>Frontline Worker-licenties voor medewerkers zonder vaste werkplek (goedkoper dan E3)</td></tr>
+  <tr><td><strong>Defender Suite</strong></td><td>Bundel van 6 security-componenten: Entra P2, Endpoint, Office 365, Identity, Cloud Apps, Vulnerability Management</td></tr>
+  <tr><td><strong>Purview Suite</strong></td><td>Bundel van compliance-tools: Information Protection, DLP, eDiscovery, Audit, Insider Risk</td></tr>
+  <tr><td><strong>Copilot</strong></td><td>Microsoft's AI-assistent die geïntegreerd is in Office-apps (Word, Excel, Teams, etc.)</td></tr>
+  <tr><td><strong>Entra ID</strong></td><td>Voorheen Azure Active Directory — identity en access management</td></tr>
+  <tr><td><strong>Intune</strong></td><td>Microsoft's platform voor apparaatbeheer (MDM/MAM) — beheer laptops, telefoons en tablets</td></tr>
+  <tr><td><strong>Teams Phone</strong></td><td>VoIP-telefoonsysteem via Microsoft Teams — vereist een Calling Plan voor extern bellen</td></tr>
+  <tr><td><strong>Calling Plan</strong></td><td>Belminuten-bundel voor Teams Phone — Domestic (binnenland) of International</td></tr>
+</table>
+
+<hr>
+<p style="font-size:11px;color:#8DA0B5;text-align:center;margin-top:40px;">
+  M365 Calculator · Handleiding · april 2026
+</p>
+
+</body>
+</html>
